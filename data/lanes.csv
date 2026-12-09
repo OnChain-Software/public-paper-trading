@@ -1,0 +1,7 @@
+lane,name,market,money,venue,started,state,unit,unit_label,description
+idx-v1,IDX V1,us_equities,paper,Alpaca (paper account),2026-10-29,active,USD,,"Buys weekly at-the-money straddles on US single names when the signal ranks high, and hedges the book with a short SPY iron fly. P&L is the broker's paper fills, before fees."
+pe1,PE-1,us_equities,paper,Alpaca (paper account),2026-11-30,probing,USD,,"Buys an at-the-money straddle on one US name and hedges it with shares. So far only single-contract probes. P&L is approximate, from order limit prices."
+fwd-alt1,FWD-ALT-1,crypto,simulated,Simulated on venue option prices,2026-11-17,active,USD per $150 ticket,US dollars per $150 ticket,"Daily 1-day option trade on SOL, XRP and DOGE, taken only when the model's x24 ratio is 0.9 or lower, hedged, sized to a $150 ticket. Days the rule passes on are logged as no trade."
+vt1,VT-1,crypto,simulated,Simulated on perp exchange prices,,active,pct,,"Long BTC and ETH perpetual book, resized every hour by the model's volatility forecast. No orders are placed. Daily return of the equal-weight book, after funding."
+hsl1,HSL1,crypto,real,Bybit options + Lighter perps,2026-11-27,active,USD,,"Buys 1-day BTC and ETH straddles on Bybit when the model's x24 ratio clears 1.2, hedged with Lighter perps. Real money."
+rfw30,RFW30,crypto,real,Bybit,2026-08-17,retired 2026-11-25,USD,,Traded 24-hour crypto options. Real money. Retired on 25 Nov 2026 and flat since.
