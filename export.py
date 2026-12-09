@@ -23,6 +23,7 @@ Output files (all in --out):
                 P&L is booked on the day a position closes, not the day it opens.
     trades.csv  lane,trade_id,opened,closed,symbol,position,qty,entry,exit,risk,pnl,return_pct,fees,status,note
                 risk = capital at risk (most the position can lose), return_pct = pnl / risk * 100
+                group = legs that form one position (an IDX cell: straddles + SPY hedge); the page sums them
     updated.txt UTC time of this export
 """
 import argparse
@@ -49,7 +50,7 @@ SRC = {
 
 LANE_COLS = ["lane", "name", "market", "money", "venue", "started", "state", "unit", "unit_label", "description"]
 DAILY_COLS = ["lane", "day", "status", "pnl", "cum_pnl", "fees", "note"]
-TRADE_COLS = ["lane", "trade_id", "opened", "closed", "symbol", "position", "qty", "entry", "exit", "risk", "pnl", "return_pct", "fees", "status", "note"]
+TRADE_COLS = ["lane", "trade_id", "group", "opened", "closed", "symbol", "position", "qty", "entry", "exit", "risk", "pnl", "return_pct", "fees", "status", "note"]
 
 # plain-English trade states
 STATUS_WORDS = {"closed": "closed", "settled": "settled at expiry", "expired unclosed": "expired, shares sold",
@@ -170,6 +171,8 @@ def lane_idx():
         trades.append({
             "lane": "idx-v1",
             "trade_id": f"idx-{opened}-{symbol or 'x'}-{i}" if probe else clean(structure),
+            # one IDX cell = its straddles plus the SPY fly that hedges them; returns are judged per cell
+            "group": "" if probe else clean(structure.split()[0]),
             "opened": opened, "closed": closed, "symbol": symbol,
             "position": position, "qty": int(lots),
             "entry": abs(entry) if entry is not None else None, "exit": abs(fnum(r.get("paper_exit"))) if fnum(r.get("paper_exit")) is not None else None,

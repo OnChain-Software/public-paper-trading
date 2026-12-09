@@ -1,30 +1,30 @@
-lane,trade_id,opened,closed,symbol,position,qty,entry,exit,risk,pnl,return_pct,fees,status,note
-fwd-alt1,fwd-alt1-2026-11-27-DOGE,2026-11-27,2026-11-28,DOGE,"Short DOGE 1-day option, hedged",1,144.37382352941174,92.857142857143,150.0,17.9167,11.9445,2.9365,closed,x24 0.799
-fwd-alt1,fwd-alt1-2026-11-27-XRP,2026-11-27,2026-11-28,XRP,"Short XRP 1-day option, hedged",1,123.5469004524887,160.58823529411777,150.0,-10.3764,-6.9176,2.6511,closed,x24 0.814
-fwd-alt1,fwd-alt1-2026-11-28-DOGE,2026-11-28,2026-11-29,DOGE,"Short DOGE 1-day option, hedged",1,130.64833333333334,46.785714285714,150.0,82.5355,55.0237,4.055,closed,x24 0.900
-fwd-alt1,fwd-alt1-2026-11-28-SOL,2026-11-28,2026-11-29,SOL,"Short SOL 1-day option, hedged",1,146.19718309859155,10.957746478873124,150.0,106.6736,71.1157,3.6066,closed,x24 0.851
-fwd-alt1,fwd-alt1-2026-11-28-XRP,2026-11-28,2026-11-29,XRP,"Short XRP 1-day option, hedged",1,116.06985436893204,55.89805825242717,150.0,49.1947,32.7964,4.1168,closed,x24 0.866
-fwd-alt1,fwd-alt1-2026-11-29-DOGE,2026-11-29,2026-11-30,DOGE,"Short DOGE 1-day option, hedged",1,136.12097014925374,162.53731343283494,150.0,-76.4511,-50.9674,3.0299,closed,x24 0.786
-fwd-alt1,fwd-alt1-2026-11-29-XRP,2026-11-29,2026-11-30,XRP,"Short XRP 1-day option, hedged",1,126.50800518134716,12.020725388602129,150.0,-14.0736,-9.3824,2.8859,closed,x24 0.718
-fwd-alt1,fwd-alt1-2026-11-30-DOGE,2026-11-30,2026-12-01,DOGE,"Short DOGE 1-day option, hedged",1,139.26621951219516,94.73170731707366,150.0,21.6072,14.4048,2.5477,closed,x24 0.778
-fwd-alt1,fwd-alt1-2026-11-30-SOL,2026-11-30,2026-12-01,SOL,"Short SOL 1-day option, hedged",1,144.27480916030532,65.80152671755712,150.0,42.3521,28.2347,2.4681,closed,x24 0.805
-fwd-alt1,fwd-alt1-2026-11-30-XRP,2026-11-30,2026-12-01,XRP,"Short XRP 1-day option, hedged",1,130.39975298126066,76.14991482112448,150.0,35.412,23.608,2.8987,closed,x24 0.844
-fwd-alt1,fwd-alt1-2026-12-03-DOGE,2026-12-03,2026-12-04,DOGE,"Short DOGE 1-day option, hedged",1,130.39770676691728,26.7919799498747,150.0,-69.4486,-46.299,2.5155,closed,re-priced on real order book: -77.57; x24 0.870
-fwd-alt1,fwd-alt1-2026-12-04-DOGE,2026-12-04,2026-12-05,DOGE,"Short DOGE 1-day option, hedged",1,137.0606279809221,413.0842607313197,150.0,-16.0496,-10.6998,1.5825,closed,re-priced on real order book: -14.71; x24 0.867
-fwd-alt1,fwd-alt1-2026-12-07-DOGE,2026-12-07,2026-12-08,DOGE,"Short DOGE 1-day option, hedged",1,135.465289017341,74.72061657032741,150.0,51.3309,34.2206,1.7372,closed,re-priced on real order book: +53.54; x24 0.886
-fwd-alt1,fwd-alt1-2026-12-07-SOL,2026-12-07,2026-12-08,SOL,"Short SOL 1-day option, hedged",1,135.85714285714283,107.82857142857104,150.0,-0.143,-0.0953,1.592,closed,re-priced on real order book: +15.07; x24 0.841
-fwd-alt1,fwd-alt1-2026-12-07-XRP,2026-12-07,2026-12-08,XRP,"Short XRP 1-day option, hedged",1,131.81904732254048,41.45703611457028,150.0,66.974,44.6494,1.7722,closed,re-priced on real order book: +72.37; x24 0.869
-idx-v1,2026-11-09/2026-11-13/h4 INTC,2026-11-09,2026-11-12,INTC,Long INTC straddle,4,4.3,2.51,1720.0,-716.0,-41.6279,,closed,model P&L -789
-idx-v1,2026-11-09/2026-11-13/h4 MRVL,2026-11-09,,MRVL,Long MRVL straddle,4,,,,,,,not filled,
-idx-v1,2026-11-09/2026-11-13/h4 SPY,2026-11-09,2026-11-16,SPY,Short SPY iron fly (hedge),1,11.16,,10384.0,415.56,4.0019,,settled at expiry,"model P&L +1,057"
-idx-v1,idx-2026-11-09-SPY-10,2026-11-09,2026-11-13,SPY,Short SPY iron fly (probe),1,13.94,,10306.0,822.0,7.9759,,settled at expiry,test order outside the signal
-idx-v1,2026-11-19/2026-11-27/h5 AAPL,2026-11-19,2026-11-25,AAPL,Long AAPL straddle,1,10.7,6.58,1070.0,-412.0,-38.5047,,closed,model P&L -456
-idx-v1,2026-11-19/2026-11-27/h5 ORCL,2026-11-19,2026-11-25,ORCL,Long ORCL straddle,1,8.8,6.52,880.0,-228.0,-25.9091,,closed,model P&L -259
-idx-v1,2026-11-19/2026-11-27/h5 QCOM,2026-11-19,2026-11-25,QCOM,Long QCOM straddle,1,11.85,6.53,1185.0,-532.0,-44.8945,,closed,model P&L -502
-idx-v1,2026-11-19/2026-11-27/h5 SPY,2026-11-19,2026-11-27,SPY,Short SPY iron fly (hedge),1,20.59,,9041.0,1041.0,11.5142,,settled at expiry,model P&L +848
-idx-v1,2026-11-23/2026-11-27/h3 AAPL,2026-11-23,2026-11-25,AAPL,Long AAPL straddle,1,8.45,6.58,845.0,-187.0,-22.1302,,closed,model P&L -200
-idx-v1,2026-11-23/2026-11-27/h3 NKE,2026-11-23,2026-12-01,NKE,Long NKE straddle,1,1.14,,114.0,51.74,45.386,,"expired, shares sold",model P&L +130
-idx-v1,2026-11-23/2026-11-27/h3 SPY,2026-11-23,2026-11-27,SPY,Short SPY iron fly (hedge),1,14.69,,9631.0,1241.0,12.8855,,settled at expiry,"model P&L +1,034"
-pe1,pe1-probe-20261201-aapl,2026-12-01,,AAPL,"Long AAPL straddle, share-hedged (probe)",1,,,,,,,not filled,
-pe1,pe1-probe-20261202-aapl,2026-12-02,2026-12-02,AAPL,"Long AAPL straddle, share-hedged (probe)",1,5.82,,582.0,,,,"closed, P&L not recorded",
-pe1,pe1-probe-20261204-aapl,2026-12-04,2026-12-04,AAPL,"Long AAPL straddle, share-hedged (probe)",1,9.25,9.0,925.0,-24.56,-2.6551,,closed,approximate: from limit prices
+lane,trade_id,group,opened,closed,symbol,position,qty,entry,exit,risk,pnl,return_pct,fees,status,note
+fwd-alt1,fwd-alt1-2026-11-27-DOGE,,2026-11-27,2026-11-28,DOGE,"Short DOGE 1-day option, hedged",1,144.37382352941174,92.857142857143,150.0,17.9167,11.9445,2.9365,closed,x24 0.799
+fwd-alt1,fwd-alt1-2026-11-27-XRP,,2026-11-27,2026-11-28,XRP,"Short XRP 1-day option, hedged",1,123.5469004524887,160.58823529411777,150.0,-10.3764,-6.9176,2.6511,closed,x24 0.814
+fwd-alt1,fwd-alt1-2026-11-28-DOGE,,2026-11-28,2026-11-29,DOGE,"Short DOGE 1-day option, hedged",1,130.64833333333334,46.785714285714,150.0,82.5355,55.0237,4.055,closed,x24 0.900
+fwd-alt1,fwd-alt1-2026-11-28-SOL,,2026-11-28,2026-11-29,SOL,"Short SOL 1-day option, hedged",1,146.19718309859155,10.957746478873124,150.0,106.6736,71.1157,3.6066,closed,x24 0.851
+fwd-alt1,fwd-alt1-2026-11-28-XRP,,2026-11-28,2026-11-29,XRP,"Short XRP 1-day option, hedged",1,116.06985436893204,55.89805825242717,150.0,49.1947,32.7964,4.1168,closed,x24 0.866
+fwd-alt1,fwd-alt1-2026-11-29-DOGE,,2026-11-29,2026-11-30,DOGE,"Short DOGE 1-day option, hedged",1,136.12097014925374,162.53731343283494,150.0,-76.4511,-50.9674,3.0299,closed,x24 0.786
+fwd-alt1,fwd-alt1-2026-11-29-XRP,,2026-11-29,2026-11-30,XRP,"Short XRP 1-day option, hedged",1,126.50800518134716,12.020725388602129,150.0,-14.0736,-9.3824,2.8859,closed,x24 0.718
+fwd-alt1,fwd-alt1-2026-11-30-DOGE,,2026-11-30,2026-12-01,DOGE,"Short DOGE 1-day option, hedged",1,139.26621951219516,94.73170731707366,150.0,21.6072,14.4048,2.5477,closed,x24 0.778
+fwd-alt1,fwd-alt1-2026-11-30-SOL,,2026-11-30,2026-12-01,SOL,"Short SOL 1-day option, hedged",1,144.27480916030532,65.80152671755712,150.0,42.3521,28.2347,2.4681,closed,x24 0.805
+fwd-alt1,fwd-alt1-2026-11-30-XRP,,2026-11-30,2026-12-01,XRP,"Short XRP 1-day option, hedged",1,130.39975298126066,76.14991482112448,150.0,35.412,23.608,2.8987,closed,x24 0.844
+fwd-alt1,fwd-alt1-2026-12-03-DOGE,,2026-12-03,2026-12-04,DOGE,"Short DOGE 1-day option, hedged",1,130.39770676691728,26.7919799498747,150.0,-69.4486,-46.299,2.5155,closed,re-priced on real order book: -77.57; x24 0.870
+fwd-alt1,fwd-alt1-2026-12-04-DOGE,,2026-12-04,2026-12-05,DOGE,"Short DOGE 1-day option, hedged",1,137.0606279809221,413.0842607313197,150.0,-16.0496,-10.6998,1.5825,closed,re-priced on real order book: -14.71; x24 0.867
+fwd-alt1,fwd-alt1-2026-12-07-DOGE,,2026-12-07,2026-12-08,DOGE,"Short DOGE 1-day option, hedged",1,135.465289017341,74.72061657032741,150.0,51.3309,34.2206,1.7372,closed,re-priced on real order book: +53.54; x24 0.886
+fwd-alt1,fwd-alt1-2026-12-07-SOL,,2026-12-07,2026-12-08,SOL,"Short SOL 1-day option, hedged",1,135.85714285714283,107.82857142857104,150.0,-0.143,-0.0953,1.592,closed,re-priced on real order book: +15.07; x24 0.841
+fwd-alt1,fwd-alt1-2026-12-07-XRP,,2026-12-07,2026-12-08,XRP,"Short XRP 1-day option, hedged",1,131.81904732254048,41.45703611457028,150.0,66.974,44.6494,1.7722,closed,re-priced on real order book: +72.37; x24 0.869
+idx-v1,2026-11-09/2026-11-13/h4 INTC,2026-11-09/2026-11-13/h4,2026-11-09,2026-11-12,INTC,Long INTC straddle,4,4.3,2.51,1720.0,-716.0,-41.6279,,closed,model P&L -789
+idx-v1,2026-11-09/2026-11-13/h4 MRVL,2026-11-09/2026-11-13/h4,2026-11-09,,MRVL,Long MRVL straddle,4,,,,,,,not filled,
+idx-v1,2026-11-09/2026-11-13/h4 SPY,2026-11-09/2026-11-13/h4,2026-11-09,2026-11-16,SPY,Short SPY iron fly (hedge),1,11.16,,10384.0,415.56,4.0019,,settled at expiry,"model P&L +1,057"
+idx-v1,idx-2026-11-09-SPY-10,,2026-11-09,2026-11-13,SPY,Short SPY iron fly (probe),1,13.94,,10306.0,822.0,7.9759,,settled at expiry,test order outside the signal
+idx-v1,2026-11-19/2026-11-27/h5 AAPL,2026-11-19/2026-11-27/h5,2026-11-19,2026-11-25,AAPL,Long AAPL straddle,1,10.7,6.58,1070.0,-412.0,-38.5047,,closed,model P&L -456
+idx-v1,2026-11-19/2026-11-27/h5 ORCL,2026-11-19/2026-11-27/h5,2026-11-19,2026-11-25,ORCL,Long ORCL straddle,1,8.8,6.52,880.0,-228.0,-25.9091,,closed,model P&L -259
+idx-v1,2026-11-19/2026-11-27/h5 QCOM,2026-11-19/2026-11-27/h5,2026-11-19,2026-11-25,QCOM,Long QCOM straddle,1,11.85,6.53,1185.0,-532.0,-44.8945,,closed,model P&L -502
+idx-v1,2026-11-19/2026-11-27/h5 SPY,2026-11-19/2026-11-27/h5,2026-11-19,2026-11-27,SPY,Short SPY iron fly (hedge),1,20.59,,9041.0,1041.0,11.5142,,settled at expiry,model P&L +848
+idx-v1,2026-11-23/2026-11-27/h3 AAPL,2026-11-23/2026-11-27/h3,2026-11-23,2026-11-25,AAPL,Long AAPL straddle,1,8.45,6.58,845.0,-187.0,-22.1302,,closed,model P&L -200
+idx-v1,2026-11-23/2026-11-27/h3 NKE,2026-11-23/2026-11-27/h3,2026-11-23,2026-12-01,NKE,Long NKE straddle,1,1.14,,114.0,51.74,45.386,,"expired, shares sold",model P&L +130
+idx-v1,2026-11-23/2026-11-27/h3 SPY,2026-11-23/2026-11-27/h3,2026-11-23,2026-11-27,SPY,Short SPY iron fly (hedge),1,14.69,,9631.0,1241.0,12.8855,,settled at expiry,"model P&L +1,034"
+pe1,pe1-probe-20261201-aapl,,2026-12-01,,AAPL,"Long AAPL straddle, share-hedged (probe)",1,,,,,,,not filled,
+pe1,pe1-probe-20261202-aapl,,2026-12-02,2026-12-02,AAPL,"Long AAPL straddle, share-hedged (probe)",1,5.82,,582.0,,,,"closed, P&L not recorded",
+pe1,pe1-probe-20261204-aapl,,2026-12-04,2026-12-04,AAPL,"Long AAPL straddle, share-hedged (probe)",1,9.25,9.0,925.0,-24.56,-2.6551,,closed,approximate: from limit prices
