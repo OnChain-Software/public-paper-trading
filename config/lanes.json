@@ -1,23 +1,49 @@
 {
-  "_comment": "Public description of each lane. Edit here, not in data/lanes.csv (export.py regenerates that file). money: paper | simulated | real. unit: USD | pct | free text.",
+  "_comment": "Public description of each lane. Edit here, not in data/lanes.csv (export.py regenerates that file). money: paper | simulated | real. unit: USD.",
   "lanes": [
-    {"lane": "idx-v1", "name": "IDX V1", "market": "us_equities", "money": "paper", "venue": "Alpaca (paper account)",
-     "started": "2026-10-29", "state": "active", "unit": "USD",
-     "description": "Buys weekly at-the-money straddles on US single names when the signal ranks high, and hedges the book with a short SPY iron fly. P&L is the broker's paper fills, before fees."},
-    {"lane": "pe1", "name": "PE-1", "market": "us_equities", "money": "paper", "venue": "Alpaca (paper account)",
-     "started": "2026-11-30", "state": "probing", "unit": "USD",
-     "description": "Buys an at-the-money straddle on one US name and hedges it with shares. So far only single-contract probes. P&L is approximate, from order limit prices."},
-    {"lane": "fwd-alt1", "name": "FWD-ALT-1", "market": "crypto", "money": "simulated", "venue": "Simulated on venue option prices",
-     "started": "2026-11-17", "state": "active", "unit": "USD per $150 ticket", "unit_label": "US dollars per $150 ticket",
-     "description": "Daily 1-day option trade on SOL, XRP and DOGE, taken only when the model's x24 ratio is 0.9 or lower, hedged, sized to a $150 ticket. Days the rule passes on are logged as no trade."},
-    {"lane": "vt1", "name": "VT-1", "market": "crypto", "money": "simulated", "venue": "Simulated on perp exchange prices",
-     "started": "", "state": "active", "unit": "pct",
-     "description": "Long BTC and ETH perpetual book, resized every hour by the model's volatility forecast. No orders are placed. Daily return of the equal-weight book, after funding and before trading fees."},
-    {"lane": "hsl1", "name": "HSL1", "market": "crypto", "money": "real", "venue": "Bybit options + Lighter perps",
-     "started": "2026-11-27", "state": "active", "unit": "USD",
-     "description": "Buys 1-day BTC and ETH straddles on Bybit when the model's x24 ratio clears 1.2, hedged with Lighter perps. Real money."},
-    {"lane": "rfw30", "name": "RFW30", "market": "crypto", "money": "real", "venue": "Bybit",
-     "started": "2026-08-17", "state": "retired 2026-11-25", "unit": "USD",
-     "description": "Traded 24-hour crypto options. Real money. Retired on 25 Nov 2026 and flat since."}
+    {
+      "lane": "idx-v1",
+      "name": "IDX V1",
+      "market": "us_equities",
+      "money": "paper",
+      "venue": "Alpaca (paper account)",
+      "started": "2026-10-29",
+      "state": "active",
+      "unit": "USD",
+      "description": "Buys weekly at-the-money straddles on US single names when the signal ranks high, and hedges the book with a short SPY iron fly. P&L is the broker's paper fills, before fees."
+    },
+    {
+      "lane": "pe1",
+      "name": "PE-1",
+      "market": "us_equities",
+      "money": "paper",
+      "venue": "Alpaca (paper account)",
+      "started": "2026-11-30",
+      "state": "probing",
+      "unit": "USD",
+      "description": "Buys an at-the-money straddle on one US name and hedges it with shares. So far only single-contract probes. P&L is approximate, from order limit prices."
+    },
+    {
+      "lane": "fwd-alt1",
+      "name": "FWD-ALT-1",
+      "market": "crypto",
+      "money": "simulated",
+      "venue": "Simulated on venue option prices",
+      "started": "2026-11-17",
+      "state": "active",
+      "unit": "USD",
+      "description": "Daily 1-day option trade on SOL, XRP and DOGE, taken only when the model's x24 ratio is 0.9 or lower, hedged. Every trade is sized to a $150 ticket, and returns are measured against that ticket."
+    },
+    {
+      "lane": "hsl1",
+      "name": "HSL1",
+      "market": "crypto",
+      "money": "real",
+      "venue": "Bybit options + Lighter perps",
+      "started": "2026-11-27",
+      "state": "active",
+      "unit": "USD",
+      "description": "Buys 1-day BTC and ETH straddles on Bybit when the model's x24 ratio clears 1.2, hedged with Lighter perps. Real money."
+    }
   ]
 }

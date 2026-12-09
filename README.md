@@ -1,4 +1,4 @@
-# OCS Trading Record
+# OCS Research trading record
 
 A public record of every OnChain Software trading lane across US equities and crypto: paper, simulated and real money. Every session is published, including losing days and days with no trade.
 
@@ -13,9 +13,7 @@ Built the same way as [nem-forecast-scoreboard](https://github.com/OnChain-Softw
 | IDX V1 | US equities | Paper (Alpaca) | Weekly ATM straddles on high-ranked single names, hedged with a short SPY iron fly |
 | PE-1 | US equities | Paper (Alpaca) | ATM straddle on one name, hedged with shares (probes so far) |
 | FWD-ALT-1 | Crypto | Simulated | Daily 1-day option trade on SOL, XRP and DOGE when x24 ≤ 0.9, $150 ticket |
-| VT-1 | Crypto | Simulated | Long BTC/ETH perp book resized hourly by the volatility forecast |
 | HSL1 | Crypto | Real money | 1-day BTC/ETH straddles on Bybit when x24 ≥ 1.2, hedged with Lighter perps |
-| RFW30 | Crypto | Real money | 24-hour crypto options on Bybit, retired 25 Nov 2026 |
 
 Lane descriptions live in [`config/lanes.json`](config/lanes.json). Dated notes and corrections go in [`data/notes.csv`](data/notes.csv).
 
@@ -24,12 +22,12 @@ Lane descriptions live in [`config/lanes.json`](config/lanes.json). Dated notes 
 | File | Columns |
 |---|---|
 | `data/lanes.csv` | `lane,name,market,money,venue,started,state,unit,unit_label,description` (generated from `config/lanes.json`) |
-| `data/daily.csv` | `lane,day,status,pnl,cum_pnl,fees,note`. `status` is `traded`, `no_trade`, `missed` or `settlement` (a day with realised P&L but no session) |
-| `data/trades.csv` | `lane,trade_id,opened,closed,symbol,structure,qty,entry,exit,pnl,fees,status,note` |
+| `data/daily.csv` | `lane,day,status,pnl,cum_pnl,fees,note`. `status` is `traded`, `no_trade`, `no_fill` (signal but no order filled), `missed` or `settlement` (a day with realised P&L but no session). P&L is booked on the day a position closes |
+| `data/trades.csv` | `lane,trade_id,opened,closed,symbol,position,qty,entry,exit,risk,pnl,return_pct,fees,status,note`. `risk` is capital at risk (premium paid for a bought straddle, wider wing less credit for a sold iron fly, the $150 ticket for FWD-ALT-1); `return_pct` is `pnl / risk` |
 | `data/notes.csv` | `date,lane,note`, written by hand |
 | `data/updated.txt` | time of the last export |
 
-P&L is in each lane's own unit (`unit` in `lanes.csv`): US dollars, US dollars per $150 ticket (FWD-ALT-1), or per cent return (VT-1).
+All P&L is in US dollars. The page uses the OCS Research theme (dark, Inter and mono, square corners).
 
 ## How it updates
 
@@ -46,7 +44,7 @@ gh repo clone OnChain-Software/public-paper-trading
 - uses only the Python standard library;
 - only **reads** each lane's own output files and calls no broker or exchange API;
 - keeps a lane's previously published rows if that lane's source is missing or fails to parse, so one broken lane never wipes another's history;
-- strips order ids, execution ids, account numbers and addresses before writing. Balances and equity are never exported; RFW30's daily figure is the change in realised P&L only.
+- strips order ids, execution ids, account numbers and addresses before writing. Balances and equity are never exported.
 
 Source paths are set with `OCS_*` environment variables (listed at the top of `export.py`) in a private env file on the trading machine, `~/.config/public-paper-trading.env`. They are not kept in this repo.
 

@@ -12,19 +12,17 @@ Source locations come from environment variables (no defaults; see publish.sh):
     OCS_IDX_PAPER     idx-paper folder (chain.jsonl, sessions/<D>/intents.json)
     OCS_PE1           PE-1 folder (trades/*.jsonl, sessions/<D>/...)
     OCS_FWD_ALT1      fwd_alt1_paper_v1 folder (ledger/forward_rows.csv, derived/real_rows.csv)
-    OCS_VT1           vt1_paper.jsonl
-    OCS_VT1_BOOK      which VT-1 book to publish (default inv_sigma)
     OCS_HSL1          hedged-straddle run folder (decisions/<D>_<COIN>.json)
-    OCS_RFW30         RFW30 journal folder (structure-rfw30-<COIN>-<YYYYMMDD>.jsonl)
-    OCS_RFW30_HISTORY read-only venue snapshots (rfw30-venue-history.jsonl); only cum_realised_pnl is used
 
 If one lane's source is missing or fails to parse, that lane's previously
 published rows are kept unchanged and the other lanes still update.
 
 Output files (all in --out):
     lanes.csv   lane,name,market,money,venue,started,state,unit,unit_label,description
-    daily.csv   lane,day,status,pnl,cum_pnl,fees,note          status: traded | no_trade | missed | settlement
-    trades.csv  lane,trade_id,opened,closed,symbol,structure,qty,entry,exit,pnl,fees,status,note
+    daily.csv   lane,day,status,pnl,cum_pnl,fees,note   status: traded | no_trade | no_fill | missed | settlement
+                P&L is booked on the day a position closes, not the day it opens.
+    trades.csv  lane,trade_id,opened,closed,symbol,position,qty,entry,exit,risk,pnl,return_pct,fees,status,note
+                risk = capital at risk (most the position can lose), return_pct = pnl / risk * 100
     updated.txt UTC time of this export
 """
 import argparse
@@ -46,17 +44,16 @@ SRC = {
     "idx_paper": os.environ.get("OCS_IDX_PAPER", ""),
     "pe1": os.environ.get("OCS_PE1", ""),
     "fwd_alt1": os.environ.get("OCS_FWD_ALT1", ""),
-    "vt1": os.environ.get("OCS_VT1", ""),
-    "vt1_book": os.environ.get("OCS_VT1_BOOK", "inv_sigma"),
-    "vt1_phases": os.environ.get("OCS_VT1_PHASES", "live_paper"),
     "hsl1": os.environ.get("OCS_HSL1", ""),
-    "rfw30": os.environ.get("OCS_RFW30", ""),
-    "rfw30_history": os.environ.get("OCS_RFW30_HISTORY", ""),
 }
 
 LANE_COLS = ["lane", "name", "market", "money", "venue", "started", "state", "unit", "unit_label", "description"]
 DAILY_COLS = ["lane", "day", "status", "pnl", "cum_pnl", "fees", "note"]
-TRADE_COLS = ["lane", "trade_id", "opened", "closed", "symbol", "structure", "qty", "entry", "exit", "pnl", "fees", "status", "note"]
+TRADE_COLS = ["lane", "trade_id", "opened", "closed", "symbol", "position", "qty", "entry", "exit", "risk", "pnl", "return_pct", "fees", "status", "note"]
+
+# plain-English trade states
+STATUS_WORDS = {"closed": "closed", "settled": "settled at expiry", "expired unclosed": "expired, shares sold",
+                "not filled": "not filled", "open": "open", "expiry pending": "awaiting expiry"}
 
 # ---------- helpers ----------
 
@@ -146,18 +143,37 @@ def lane_idx():
         pnl = fnum(r.get("paper_pnl_before_fees"))
         if pnl is not None and closed:
             realised[closed] += pnl
+        entry, lots = fnum(r.get("paper_entry")), fnum(r.get("lots")) or 1
+        risk = None
+        if entry is not None and entry > 0:
+            # long straddle: the most it can lose is the premium paid
+            risk = entry * 100 * lots
+            position = f"Long {symbol} straddle"
+        elif entry is not None and entry < 0:
+            # short SPY iron fly (credit): max loss is the wider wing less the credit received
+            strikes = defaultdict(list)
+            for leg in (r.get("legs") or []) + (r.get("expiry_events") or []):
+                for cp, k in re.findall(r"SPY\d{6}([CP])(\d{8})", str(leg)):
+                    strikes[cp].append(int(k) / 1000)
+            puts, calls = sorted(set(strikes["P"])), sorted(set(strikes["C"]))
+            if len(puts) >= 2 and len(calls) >= 2:
+                width = max(puts[-1] - puts[0], calls[-1] - calls[0])
+                risk = (width + entry) * 100 * lots
+            position = "Short SPY iron fly" + (" (probe)" if probe else " (hedge)")
+        else:
+            position = f"Long {symbol} straddle" if "straddle" in kind else kind
         note = []
         if fnum(r.get("model_pnl")) is not None:
-            note.append(f"model {r['model_pnl']:+.0f}")
+            note.append(f"model P&L {r['model_pnl']:+,.0f}")
         if probe:
-            note.append("probe order, no signal")
+            note.append("test order outside the signal")
         trades.append({
             "lane": "idx-v1",
             "trade_id": f"idx-{opened}-{symbol or 'x'}-{i}" if probe else clean(structure),
             "opened": opened, "closed": closed, "symbol": symbol,
-            "structure": kind, "qty": r.get("lots", ""),
-            "entry": r.get("paper_entry"), "exit": r.get("paper_exit"),
-            "pnl": pnl, "fees": "", "status": status, "note": "; ".join(note),
+            "position": position, "qty": int(lots),
+            "entry": abs(entry) if entry is not None else None, "exit": abs(fnum(r.get("paper_exit"))) if fnum(r.get("paper_exit")) is not None else None,
+            "risk": risk, "pnl": pnl, "fees": "", "status": STATUS_WORDS.get(status, status), "note": "; ".join(note),
         })
 
     # sessions from the hash chain; entry vs exit-only from that session's intents
@@ -170,6 +186,7 @@ def lane_idx():
         except (ValueError, OSError):
             pass
 
+    filled_days = {t["opened"] for t in trades if t["entry"] is not None}
     daily = {}
     chain = os.path.join(p, "chain.jsonl")
     for c in read_jsonl(chain) if os.path.exists(chain) else []:
@@ -181,13 +198,16 @@ def lane_idx():
             try:
                 it = read_json(os.path.join(p, "sessions", d, "intents.json"))
                 if it.get("entries") == "CELLS":
-                    status = "traded"
                     names = [n.get("underlying") for cell in it.get("cells", []) for n in cell.get("names", [])]
-                    note = "entries: " + " ".join(n for n in names if n)
+                    names = " ".join(n for n in names if n)
+                    if d in filled_days:
+                        status, note = "traded", "opened: " + names
+                    else:
+                        status, note = "no_fill", f"signal for {names}; no orders filled"
                 else:
                     note = "exits only"
             except (OSError, ValueError):
-                status, note = "traded", ""
+                status, note = ("traded" if d in filled_days else "no_trade"), ""
         daily[d] = {"lane": "idx-v1", "day": d, "status": status, "note": note}
     for d, v in realised.items():
         daily.setdefault(d, {"lane": "idx-v1", "day": d, "status": "settlement", "note": "expiry or flatten"})
@@ -236,8 +256,9 @@ def lane_pe1():
         trades.append({
             "lane": "pe1", "trade_id": os.path.basename(f)[:-6], "opened": sess,
             "closed": close_day if pnl is not None else "", "symbol": meta.get("underlying", ""),
-            "structure": "straddle + share hedge" + (" (probe)" if meta.get("probe") else ""),
+            "position": f"Long {meta.get('underlying', '')} straddle, share-hedged" + (" (probe)" if meta.get("probe") else ""),
             "qty": int(units), "entry": entry if filled_open else None, "exit": exit_ if filled_close else None,
+            "risk": entry * 100 * units if filled_open and entry else None,
             "pnl": pnl, "fees": "", "status": status,
             "note": "approximate: from limit prices" if pnl is not None else "",
         })
@@ -270,6 +291,8 @@ def lane_pe1():
 
 # ---------- FWD-ALT-1 (simulated) ----------
 
+TICKET = 150.0  # FWD-ALT-1 judges every trade per $150 ticket; that ticket is its capital basis
+
 def lane_fwd_alt1():
     base = SRC["fwd_alt1"]
     rows = read_csv(os.path.join(base, "ledger", "forward_rows.csv"))
@@ -294,8 +317,8 @@ def lane_fwd_alt1():
         note.append(f"x24 {float(r['x24']):.3f}" if fnum(r.get("x24")) is not None else "")
         trades.append({
             "lane": "fwd-alt1", "trade_id": f"fwd-alt1-{d}-{coin}", "opened": d, "closed": next_day(d),
-            "symbol": coin, "structure": "1-day option, hedged", "qty": "$150",
-            "entry": r.get("proceeds"), "exit": r.get("pay"), "pnl": fnum(r.get("plain")),
+            "symbol": coin, "position": f"Short {coin} 1-day option, hedged", "qty": 1,
+            "entry": r.get("proceeds"), "exit": r.get("pay"), "risk": TICKET, "pnl": fnum(r.get("plain")),
             "fees": fnum(r.get("fee")), "status": "closed", "note": "; ".join(n for n in note if n),
         })
     daily = []
@@ -307,34 +330,6 @@ def lane_fwd_alt1():
                       "fees": sum(fnum(r.get("fee")) or 0.0 for r in fired) if fired else "",
                       "note": f"x24: {x}"})
     return daily, trades
-
-
-# ---------- VT-1 (simulated) ----------
-
-def lane_vt1():
-    book, phases = SRC["vt1_book"], set(SRC["vt1_phases"].split(","))
-    acc = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0, 0]))  # day -> symbol -> [book, unmanaged, hours]
-    for r in read_jsonl(SRC["vt1"]):
-        if r.get("phase") not in phases:
-            continue
-        ts, sym, sizes = r.get("ts", ""), r.get("symbol", ""), r.get("sizes") or {}
-        ret, fund = fnum(r.get("ret")), fnum(r.get("funding")) or 0.0
-        size = fnum(sizes.get(book))
-        if ret is None or size is None or not is_day(ts[:10]):
-            continue
-        a = acc[ts[:10]][sym]
-        a[0] += size * (ret - fund)  # long book: price return minus funding paid, per unit of size
-        a[1] += (fnum(sizes.get("unmanaged")) or 1.0) * (ret - fund)
-        a[2] += 1
-    daily = []
-    for d, syms in acc.items():
-        n = len(syms)
-        b = sum(v[0] for v in syms.values()) / n * 100
-        u = sum(v[1] for v in syms.values()) / n * 100
-        hours = min(v[2] for v in syms.values())
-        daily.append({"lane": "vt1", "day": d, "status": "traded", "pnl": b, "fees": "",
-                      "note": f"unmanaged {u:+.2f}%" + (f"; {hours} of 24 hours" if hours < 24 else "")})
-    return daily, []
 
 
 # ---------- HSL1 (real money) ----------
@@ -368,107 +363,7 @@ def lane_hsl1():
     return daily, []
 
 
-# ---------- RFW30 (real money, retired) ----------
-
-def _find(obj, key):
-    """All values stored under `key` anywhere inside obj."""
-    if isinstance(obj, dict):
-        for k, v in obj.items():
-            if k == key:
-                yield v
-            yield from _find(v, key)
-    elif isinstance(obj, list):
-        for v in obj:
-            yield from _find(v, key)
-
-
-def _ms_day(ms):
-    return dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).date().isoformat()
-
-
-def lane_rfw30():
-    jdir, hist = SRC["rfw30"], SRC["rfw30_history"]
-    files = sorted(glob.glob(os.path.join(jdir, "structure-rfw30-*.jsonl")))
-    if not files:
-        raise FileNotFoundError("no RFW30 structure journals")
-    trades, decided = [], {}
-    for f in files:
-        m = re.search(r"structure-rfw30-([A-Z]+)-(\d{8})\.jsonl$", f)
-        if not m:
-            continue
-        coin, d = m.group(1), f"{m.group(2)[:4]}-{m.group(2)[4:6]}-{m.group(2)[6:]}"
-        steps = [s for rec in read_jsonl(f) for s in _find(rec, "step") if isinstance(s, dict)]
-        if not steps:
-            continue
-        final = steps[-1].get("to_state", "")
-        if final == "intent_no_action":
-            decided.setdefault(d, set())
-            continue
-        decided.setdefault(d, set()).add(coin)
-        execs = [e for s in steps for lst in _find(s, "executions") if isinstance(lst, list) for e in lst if isinstance(e, dict)]
-        execs = list({(e.get("symbol"), e.get("side"), e.get("quantity"), e.get("price"), e.get("executed_at_unix_ms")): e for e in execs}.values())
-        opens = [e for e in execs if e.get("purpose") == "open"]
-        closes = [e for e in execs if e.get("purpose") != "open"]
-        roles = {e.get("role", "") for e in opens}
-        structure = ("short iron fly" if {"short_put", "short_call"} <= roles and roles & {"wing_put", "wing_call"}
-                     else "short straddle" if {"short_put", "short_call"} <= roles
-                     else "long straddle" if {"long_put", "long_call"} <= roles else "options")
-        settled = [s for s in steps if s.get("to_state") == "settled"]
-        deliveries = [x for s in settled for lst in _find(s, "deliveries") if isinstance(lst, list) for x in lst if isinstance(x, dict)]
-        deliveries = list({(x.get("symbol"), x.get("delivery_time_unix_ms")): x for x in deliveries}.values())
-        fees_open = sum(fnum(e.get("fee")) or 0.0 for e in opens)
-        pnl, note = None, ""
-        if final == "settled" and deliveries and not closes:
-            pnl = sum(fnum(x.get("delivery_pnl")) or 0.0 for x in deliveries)  # Bybit's realised P&L, entry and fees included
-            note = "held to expiry; option legs only, hedge not included"
-        elif closes:
-            note = "closed early; see daily account P&L"
-        closed_day = _ms_day(settled[-1]["at_unix_ms"]) if settled and settled[-1].get("at_unix_ms") else ""
-        qty = max((fnum(e.get("quantity")) or 0.0 for e in opens), default=None)
-        trades.append({
-            "lane": "rfw30", "trade_id": f"rfw30-{coin}-{d}", "opened": d, "closed": closed_day,
-            "symbol": coin, "structure": structure, "qty": qty, "entry": "", "exit": "",
-            "pnl": pnl, "fees": fees_open or "", "status": final.replace("_", " "), "note": note,
-        })
-
-    # Daily realised P&L for the whole sub-account (options, perp hedge and fees) from the read-only
-    # venue snapshots: change in summed cum_realised_pnl between each day's first snapshot after 08:05 UTC.
-    # Balances and equity in the same rows are not published.
-    snap = {}
-    if hist and os.path.exists(hist):
-        with open(hist, encoding="utf-8") as fh:
-            for line in fh:
-                try:
-                    r = json.loads(line)
-                    ms = r["generated_at_unix_ms"]
-                except (ValueError, KeyError, TypeError):
-                    continue
-                t = dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc)
-                d = t.date().isoformat()
-                if d in snap or (t.hour, t.minute) < (8, 5):
-                    continue
-                coins = ((r.get("wallet") or {}).get("coins")) or []
-                vals = [fnum(c.get("cum_realised_pnl")) for c in coins]
-                if coins and all(v is not None for v in vals):
-                    snap[d] = sum(vals)
-    last_activity = max([t["closed"] or t["opened"] for t in trades] + list(decided), default="")
-    days = sorted(set(decided) | {d for d in snap if d <= next_day(next_day(last_activity))})
-    daily, prev = [], None
-    for d in days:
-        pnl = ""
-        if d in snap:
-            if prev is not None:
-                pnl = snap[d] - prev
-            prev = snap[d]
-        coins = decided.get(d)
-        status = "traded" if coins else "no_trade" if coins is not None else "settlement"
-        daily.append({"lane": "rfw30", "day": d, "status": status, "pnl": pnl, "fees": "",
-                      "note": ("entered " + " ".join(sorted(coins))) if coins else ("abstained" if coins is not None else "")})
-    return daily, trades
-
-
-LANES = {"idx-v1": lane_idx, "pe1": lane_pe1, "fwd-alt1": lane_fwd_alt1, "vt1": lane_vt1,
-         "hsl1": lane_hsl1, "rfw30": lane_rfw30}
+LANES = {"idx-v1": lane_idx, "pe1": lane_pe1, "fwd-alt1": lane_fwd_alt1, "hsl1": lane_hsl1}
 
 
 # ---------- output ----------
@@ -510,6 +405,9 @@ def main():
                 failed.append(f"{lid}: {type(e).__name__}: {e}")
                 daily, trades = previous(os.path.join(args.out, "daily.csv"), lid), previous(os.path.join(args.out, "trades.csv"), lid)
             else:
+                for t in trades:
+                    rk, pn = fnum(t.get("risk")), fnum(t.get("pnl"))
+                    t["return_pct"] = pn / rk * 100 if rk and pn is not None else None
                 daily.sort(key=lambda r: r["day"])
                 cum = 0.0
                 for r in daily:

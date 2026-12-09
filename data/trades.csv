@@ -1,116 +1,30 @@
-lane,trade_id,opened,closed,symbol,structure,qty,entry,exit,pnl,fees,status,note
-fwd-alt1,fwd-alt1-2026-11-27-DOGE,2026-11-27,2026-11-28,DOGE,"1-day option, hedged",$150,144.37382352941174,92.857142857143,17.9167,2.9365,closed,x24 0.799
-fwd-alt1,fwd-alt1-2026-11-27-XRP,2026-11-27,2026-11-28,XRP,"1-day option, hedged",$150,123.5469004524887,160.58823529411777,-10.3764,2.6511,closed,x24 0.814
-fwd-alt1,fwd-alt1-2026-11-28-DOGE,2026-11-28,2026-11-29,DOGE,"1-day option, hedged",$150,130.64833333333334,46.785714285714,82.5355,4.055,closed,x24 0.900
-fwd-alt1,fwd-alt1-2026-11-28-SOL,2026-11-28,2026-11-29,SOL,"1-day option, hedged",$150,146.19718309859155,10.957746478873124,106.6736,3.6066,closed,x24 0.851
-fwd-alt1,fwd-alt1-2026-11-28-XRP,2026-11-28,2026-11-29,XRP,"1-day option, hedged",$150,116.06985436893204,55.89805825242717,49.1947,4.1168,closed,x24 0.866
-fwd-alt1,fwd-alt1-2026-11-29-DOGE,2026-11-29,2026-11-30,DOGE,"1-day option, hedged",$150,136.12097014925374,162.53731343283494,-76.4511,3.0299,closed,x24 0.786
-fwd-alt1,fwd-alt1-2026-11-29-XRP,2026-11-29,2026-11-30,XRP,"1-day option, hedged",$150,126.50800518134716,12.020725388602129,-14.0736,2.8859,closed,x24 0.718
-fwd-alt1,fwd-alt1-2026-11-30-DOGE,2026-11-30,2026-12-01,DOGE,"1-day option, hedged",$150,139.26621951219516,94.73170731707366,21.6072,2.5477,closed,x24 0.778
-fwd-alt1,fwd-alt1-2026-11-30-SOL,2026-11-30,2026-12-01,SOL,"1-day option, hedged",$150,144.27480916030532,65.80152671755712,42.3521,2.4681,closed,x24 0.805
-fwd-alt1,fwd-alt1-2026-11-30-XRP,2026-11-30,2026-12-01,XRP,"1-day option, hedged",$150,130.39975298126066,76.14991482112448,35.412,2.8987,closed,x24 0.844
-fwd-alt1,fwd-alt1-2026-12-03-DOGE,2026-12-03,2026-12-04,DOGE,"1-day option, hedged",$150,130.39770676691728,26.7919799498747,-69.4486,2.5155,closed,re-priced on real order book: -77.57; x24 0.870
-fwd-alt1,fwd-alt1-2026-12-04-DOGE,2026-12-04,2026-12-05,DOGE,"1-day option, hedged",$150,137.0606279809221,413.0842607313197,-16.0496,1.5825,closed,re-priced on real order book: -14.71; x24 0.867
-fwd-alt1,fwd-alt1-2026-12-07-DOGE,2026-12-07,2026-12-08,DOGE,"1-day option, hedged",$150,135.465289017341,74.72061657032741,51.3309,1.7372,closed,re-priced on real order book: +53.54; x24 0.886
-fwd-alt1,fwd-alt1-2026-12-07-SOL,2026-12-07,2026-12-08,SOL,"1-day option, hedged",$150,135.85714285714283,107.82857142857104,-0.143,1.592,closed,re-priced on real order book: +15.07; x24 0.841
-fwd-alt1,fwd-alt1-2026-12-07-XRP,2026-12-07,2026-12-08,XRP,"1-day option, hedged",$150,131.81904732254048,41.45703611457028,66.974,1.7722,closed,re-priced on real order book: +72.37; x24 0.869
-idx-v1,2026-11-09/2026-11-13/h4 INTC,2026-11-09,2026-11-12,INTC,name straddle,4,4.3,-2.51,-716.0,,closed,model -789
-idx-v1,2026-11-09/2026-11-13/h4 MRVL,2026-11-09,,MRVL,name straddle,4,,,,,not filled,
-idx-v1,2026-11-09/2026-11-13/h4 SPY,2026-11-09,2026-11-16,SPY,SPY hedge,1,-11.16,,415.56,,settled,model +1057
-idx-v1,idx-2026-11-09-SPY-10,2026-11-09,2026-11-13,SPY,IDX fill without intent (probe),1,-13.94,,822.0,,settled,"probe order, no signal"
-idx-v1,2026-11-19/2026-11-27/h5 AAPL,2026-11-19,2026-11-25,AAPL,name straddle,1,10.7,-6.58,-412.0,,closed,model -456
-idx-v1,2026-11-19/2026-11-27/h5 ORCL,2026-11-19,2026-11-25,ORCL,name straddle,1,8.8,-6.52,-228.0,,closed,model -259
-idx-v1,2026-11-19/2026-11-27/h5 QCOM,2026-11-19,2026-11-25,QCOM,name straddle,1,11.85,-6.53,-532.0,,closed,model -502
-idx-v1,2026-11-19/2026-11-27/h5 SPY,2026-11-19,2026-11-27,SPY,SPY hedge,1,-20.59,,1041.0,,settled,model +848
-idx-v1,2026-11-23/2026-11-27/h3 AAPL,2026-11-23,2026-11-25,AAPL,name straddle,1,8.45,-6.58,-187.0,,closed,model -200
-idx-v1,2026-11-23/2026-11-27/h3 NKE,2026-11-23,2026-12-01,NKE,name straddle,1,1.14,,51.74,,expired unclosed,model +130
-idx-v1,2026-11-23/2026-11-27/h3 SPY,2026-11-23,2026-11-27,SPY,SPY hedge,1,-14.69,,1241.0,,settled,model +1034
-pe1,pe1-probe-20261201-aapl,2026-12-01,,AAPL,straddle + share hedge (probe),1,,,,,not filled,
-pe1,pe1-probe-20261202-aapl,2026-12-02,,AAPL,straddle + share hedge (probe),1,5.82,,,,flat,
-pe1,pe1-probe-20261204-aapl,2026-12-04,2026-12-04,AAPL,straddle + share hedge (probe),1,9.25,9.0,-24.56,,closed,approximate: from limit prices
-rfw30,rfw30-ETH-2026-08-17,2026-08-17,,ETH,options,,,,,,revalidated,
-rfw30,rfw30-BTC-2026-08-18,2026-08-18,,BTC,options,,,,,,execution abandoned,
-rfw30,rfw30-ETH-2026-08-18,2026-08-18,,ETH,options,,,,,,execution abandoned,
-rfw30,rfw30-BTC-2026-08-19,2026-08-19,2026-08-20,BTC,long straddle,0.01,,,47.9503,0.336,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-08-19,2026-08-19,2026-08-20,ETH,long straddle,0.1,,,29.6491,0.1085,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-08-20,2026-08-20,2026-08-21,ETH,long straddle,0.1,,,6.2154,0.1365,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-08-21,2026-08-21,,BTC,options,,,,,,revalidated,
-rfw30,rfw30-ETH-2026-08-21,2026-08-21,,ETH,options,0.1,,,,0.0432,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-BTC-2026-08-22,2026-08-22,2026-08-23,BTC,long straddle,0.01,,,-1.3173,0.4638,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-08-22,2026-08-22,,ETH,options,0.1,,,,0.1665,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-BTC-2026-08-23,2026-08-23,,BTC,options,0.01,,,,0.2283,execution abandoned,
-rfw30,rfw30-BTC-2026-08-26,2026-08-26,2026-08-27,BTC,long straddle,0.01,,,-12.9636,0.4732,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-08-26,2026-08-26,2026-08-27,ETH,long straddle,0.1,,,-2.1083,0.1476,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-08-27,2026-08-27,,BTC,options,0.01,,,,0.238,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-BTC-2026-08-28,2026-08-28,2026-08-30,BTC,short iron fly,0.01,,,-7.5651,0.634,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-08-28,2026-08-28,2026-08-30,ETH,short iron fly,0.1,,,-1.8235,0.2379,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-01,2026-09-01,2026-09-02,BTC,long straddle,0.96,,,96.6301,45.2865,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-01,2026-09-01,,ETH,long straddle,17.3,,,,30.3354,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-BTC-2026-09-02,2026-09-02,2026-09-03,BTC,long straddle,1.05,,,-706.4778,48.8138,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-02,2026-09-02,2026-09-03,ETH,long straddle,17.4,,,-665.574,35.6852,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-04,2026-09-04,2026-09-05,BTC,short iron fly,0.71,,,63.6321,42.0526,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-04,2026-09-04,2026-09-05,ETH,short iron fly,18.4,,,-211.8892,37.6397,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-06,2026-09-06,,ETH,long straddle,11.3,,,,26.3657,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-ETH-2026-09-07,2026-09-07,2026-09-08,ETH,long straddle,25.5,,,-736.5524,38.0733,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-08,2026-09-08,2026-09-09,BTC,long straddle,1.06,,,-264.3257,49.8989,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-09,2026-09-09,2026-09-10,BTC,short iron fly,0.73,,,-48.5293,41.5089,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-11,2026-09-11,2026-09-12,BTC,short iron fly,0.2,,,231.6452,11.5492,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-11,2026-09-11,2026-09-12,ETH,short iron fly,5.4,,,-57.9897,11.5587,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-14,2026-09-14,2026-09-15,BTC,short iron fly,0.27,,,3.6722,13.7511,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-17,2026-09-17,2026-09-18,BTC,long straddle,0.3,,,144.6248,13.7565,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-17,2026-09-17,2026-09-18,ETH,long straddle,6.9,,,40.0375,10.1157,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-19,2026-09-19,2026-09-20,ETH,long straddle,8.9,,,165.9225,14.035,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-20,2026-09-20,2026-09-21,BTC,long straddle,0.34,,,134.0593,16.1505,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-20,2026-09-20,,ETH,long straddle,9.0,,,,13.9192,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-ETH-2026-09-21,2026-09-21,2026-09-22,ETH,long straddle,5.1,,,24.2123,8.1382,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-22,2026-09-22,2026-09-23,BTC,long straddle,0.21,,,-101.1217,10.7479,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-22,2026-09-22,2026-09-23,ETH,long straddle,5.3,,,-232.4892,8.6659,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-23,2026-09-23,2026-09-24,BTC,long straddle,0.22,,,83.5475,8.5309,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-23,2026-09-23,2026-09-24,ETH,long straddle,5.3,,,-74.8731,8.7244,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-25,2026-09-25,2026-09-26,BTC,short iron fly,0.24,,,226.3708,14.0512,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-09-28,2026-09-28,2026-09-29,ETH,long straddle,6.4,,,160.1002,10.158,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-09-29,2026-09-29,2026-09-30,BTC,long straddle,0.3,,,-122.9679,15.1157,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-10-02,2026-10-02,2026-10-03,BTC,short iron fly,0.22,,,-59.1942,13.1441,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-10-04,2026-10-04,2026-10-05,ETH,long straddle,10.1,,,7.3192,17.5938,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-10-11,2026-10-11,2026-10-12,BTC,short iron fly,0.36,,,-100.3355,18.468,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-10-13,2026-10-13,2026-10-14,ETH,long straddle,7.2,,,-149.2327,10.945,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-10-15,2026-10-15,2026-10-16,ETH,long straddle,5.9,,,128.2399,8.4219,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-10-16,2026-10-16,2026-10-17,ETH,long straddle,8.2,,,-191.7286,12.0815,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-10-21,2026-10-21,2026-10-22,BTC,long straddle,0.29,,,-100.1711,14.4697,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-10-21,2026-10-21,2026-10-22,ETH,long straddle,7.5,,,-83.6817,11.0536,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-10-22,2026-10-22,,BTC,options,,,,,,execution abandoned,
-rfw30,rfw30-BTC-2026-10-25,2026-10-25,2026-10-26,BTC,short iron fly,0.29,,,59.5158,15.2551,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-10-25,2026-10-25,2026-10-26,ETH,short iron fly,7.3,,,20.854,12.6036,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-10-26,2026-10-26,2026-10-27,ETH,long straddle,6.9,,,-258.5446,9.6078,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-10-28,2026-10-28,2026-10-29,BTC,short iron fly,0.23,,,0.8463,12.7749,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-10-28,2026-10-28,2026-10-29,ETH,short iron fly,6.5,,,-91.8464,11.8601,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-10-30,2026-10-30,2026-10-31,ETH,long straddle,5.7,,,-286.8234,7.6434,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-10-31,2026-10-31,2026-11-01,BTC,short iron fly,0.38,,,13.6136,18.1611,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-10-31,2026-10-31,2026-11-01,ETH,short iron fly,10.0,,,-33.9557,15.4367,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-11-01,2026-11-01,2026-11-02,BTC,short iron fly,0.29,,,242.2292,14.7804,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-11-01,2026-11-01,2026-11-02,ETH,long straddle,9.6,,,-198.0565,13.0749,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-11-02,2026-11-02,,BTC,long straddle,0.27,,,,12.6573,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-BTC-2026-11-03,2026-11-03,2026-11-04,BTC,short iron fly,0.19,,,-40.28,11.039,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-11-03,2026-11-03,2026-11-04,ETH,short iron fly,5.5,,,-60.632,10.8847,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-11-04,2026-11-04,,ETH,short iron fly,6.3,,,,11.3178,execution abandoned,
-rfw30,rfw30-BTC-2026-11-06,2026-11-06,2026-11-07,BTC,short iron fly,0.18,,,125.6034,11.0807,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-11-06,2026-11-06,2026-11-07,ETH,short iron fly,5.1,,,136.7299,10.9524,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-11-08,2026-11-08,2026-11-09,BTC,short iron fly,0.32,,,-387.5296,16.0283,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-11-08,2026-11-08,2026-11-09,ETH,short iron fly,9.0,,,-472.3639,14.2639,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-11-09,2026-11-09,2026-11-10,BTC,long straddle,0.2,,,-125.5341,8.8602,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-11-10,2026-11-10,,ETH,options,6.6,,,,7.2836,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-BTC-2026-11-11,2026-11-11,2026-11-12,BTC,long straddle,0.26,,,-206.4851,11.556,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-11-12,2026-11-12,,BTC,long straddle,0.27,,,,11.9315,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-ETH-2026-11-14,2026-11-14,,ETH,long straddle,9.1,,,,10.3671,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-BTC-2026-11-15,2026-11-15,,BTC,long straddle,0.17,,,,6.5271,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-ETH-2026-11-15,2026-11-15,,ETH,long straddle,5.0,,,,5.3481,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-BTC-2026-11-16,2026-11-16,2026-11-17,BTC,long straddle,0.22,,,-228.785,8.586,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-11-16,2026-11-16,2026-11-17,ETH,long straddle,6.1,,,-249.1616,6.6734,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-11-17,2026-11-17,2026-11-18,BTC,long straddle,0.24,,,-295.2072,9.3177,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-11-18,2026-11-18,,BTC,long straddle,0.25,,,,9.7337,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-ETH-2026-11-19,2026-11-19,,ETH,options,6.6,,,,7.6123,execution abandoned,closed early; see daily account P&L
-rfw30,rfw30-BTC-2026-11-20,2026-11-20,2026-11-21,BTC,short iron fly,0.21,,,-340.2636,10.5636,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-11-20,2026-11-20,2026-11-21,ETH,short iron fly,6.5,,,-235.9083,11.0083,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-11-21,2026-11-21,2026-11-22,ETH,short iron fly,5.5,,,-14.7803,10.4484,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-BTC-2026-11-22,2026-11-22,2026-11-23,BTC,short iron fly,0.19,,,-160.719,10.619,settled,"held to expiry; option legs only, hedge not included"
-rfw30,rfw30-ETH-2026-11-22,2026-11-22,2026-11-23,ETH,short iron fly,6.4,,,-124.6992,10.6629,settled,"held to expiry; option legs only, hedge not included"
+lane,trade_id,opened,closed,symbol,position,qty,entry,exit,risk,pnl,return_pct,fees,status,note
+fwd-alt1,fwd-alt1-2026-11-27-DOGE,2026-11-27,2026-11-28,DOGE,,$150,144.37382352941174,92.857142857143,,17.9167,,2.9365,closed,x24 0.799
+fwd-alt1,fwd-alt1-2026-11-27-XRP,2026-11-27,2026-11-28,XRP,,$150,123.5469004524887,160.58823529411777,,-10.3764,,2.6511,closed,x24 0.814
+fwd-alt1,fwd-alt1-2026-11-28-DOGE,2026-11-28,2026-11-29,DOGE,,$150,130.64833333333334,46.785714285714,,82.5355,,4.055,closed,x24 0.900
+fwd-alt1,fwd-alt1-2026-11-28-SOL,2026-11-28,2026-11-29,SOL,,$150,146.19718309859155,10.957746478873124,,106.6736,,3.6066,closed,x24 0.851
+fwd-alt1,fwd-alt1-2026-11-28-XRP,2026-11-28,2026-11-29,XRP,,$150,116.06985436893204,55.89805825242717,,49.1947,,4.1168,closed,x24 0.866
+fwd-alt1,fwd-alt1-2026-11-29-DOGE,2026-11-29,2026-11-30,DOGE,,$150,136.12097014925374,162.53731343283494,,-76.4511,,3.0299,closed,x24 0.786
+fwd-alt1,fwd-alt1-2026-11-29-XRP,2026-11-29,2026-11-30,XRP,,$150,126.50800518134716,12.020725388602129,,-14.0736,,2.8859,closed,x24 0.718
+fwd-alt1,fwd-alt1-2026-11-30-DOGE,2026-11-30,2026-12-01,DOGE,,$150,139.26621951219516,94.73170731707366,,21.6072,,2.5477,closed,x24 0.778
+fwd-alt1,fwd-alt1-2026-11-30-SOL,2026-11-30,2026-12-01,SOL,,$150,144.27480916030532,65.80152671755712,,42.3521,,2.4681,closed,x24 0.805
+fwd-alt1,fwd-alt1-2026-11-30-XRP,2026-11-30,2026-12-01,XRP,,$150,130.39975298126066,76.14991482112448,,35.412,,2.8987,closed,x24 0.844
+fwd-alt1,fwd-alt1-2026-12-03-DOGE,2026-12-03,2026-12-04,DOGE,,$150,130.39770676691728,26.7919799498747,,-69.4486,,2.5155,closed,re-priced on real order book: -77.57; x24 0.870
+fwd-alt1,fwd-alt1-2026-12-04-DOGE,2026-12-04,2026-12-05,DOGE,,$150,137.0606279809221,413.0842607313197,,-16.0496,,1.5825,closed,re-priced on real order book: -14.71; x24 0.867
+fwd-alt1,fwd-alt1-2026-12-07-DOGE,2026-12-07,2026-12-08,DOGE,,$150,135.465289017341,74.72061657032741,,51.3309,,1.7372,closed,re-priced on real order book: +53.54; x24 0.886
+fwd-alt1,fwd-alt1-2026-12-07-SOL,2026-12-07,2026-12-08,SOL,,$150,135.85714285714283,107.82857142857104,,-0.143,,1.592,closed,re-priced on real order book: +15.07; x24 0.841
+fwd-alt1,fwd-alt1-2026-12-07-XRP,2026-12-07,2026-12-08,XRP,,$150,131.81904732254048,41.45703611457028,,66.974,,1.7722,closed,re-priced on real order book: +72.37; x24 0.869
+idx-v1,2026-11-09/2026-11-13/h4 INTC,2026-11-09,2026-11-12,INTC,,4,4.3,-2.51,,-716.0,,,closed,model -789
+idx-v1,2026-11-09/2026-11-13/h4 MRVL,2026-11-09,,MRVL,,4,,,,,,,not filled,
+idx-v1,2026-11-09/2026-11-13/h4 SPY,2026-11-09,2026-11-16,SPY,,1,-11.16,,,415.56,,,settled,model +1057
+idx-v1,idx-2026-11-09-SPY-10,2026-11-09,2026-11-13,SPY,,1,-13.94,,,822.0,,,settled,"probe order, no signal"
+idx-v1,2026-11-19/2026-11-27/h5 AAPL,2026-11-19,2026-11-25,AAPL,,1,10.7,-6.58,,-412.0,,,closed,model -456
+idx-v1,2026-11-19/2026-11-27/h5 ORCL,2026-11-19,2026-11-25,ORCL,,1,8.8,-6.52,,-228.0,,,closed,model -259
+idx-v1,2026-11-19/2026-11-27/h5 QCOM,2026-11-19,2026-11-25,QCOM,,1,11.85,-6.53,,-532.0,,,closed,model -502
+idx-v1,2026-11-19/2026-11-27/h5 SPY,2026-11-19,2026-11-27,SPY,,1,-20.59,,,1041.0,,,settled,model +848
+idx-v1,2026-11-23/2026-11-27/h3 AAPL,2026-11-23,2026-11-25,AAPL,,1,8.45,-6.58,,-187.0,,,closed,model -200
+idx-v1,2026-11-23/2026-11-27/h3 NKE,2026-11-23,2026-12-01,NKE,,1,1.14,,,51.74,,,expired unclosed,model +130
+idx-v1,2026-11-23/2026-11-27/h3 SPY,2026-11-23,2026-11-27,SPY,,1,-14.69,,,1241.0,,,settled,model +1034
+pe1,pe1-probe-20261201-aapl,2026-12-01,,AAPL,,1,,,,,,,not filled,
+pe1,pe1-probe-20261202-aapl,2026-12-02,,AAPL,,1,5.82,,,,,,flat,
+pe1,pe1-probe-20261204-aapl,2026-12-04,2026-12-04,AAPL,,1,9.25,9.0,,-24.56,,,closed,approximate: from limit prices
