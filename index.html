@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06070a">
-<title>Trading record · OCS Research</title>
+<title>Paper + simulated trading · OCS Research</title>
 <meta name="description" content="Every strategy OCS Research runs across US equities and crypto, paper, simulated and real money. Every session is published, including losses and days with no trade.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0e0e4' d='M12 1h8v30h-8z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,8 +150,8 @@
 
   <div class="hero">
     <div class="eyebrow"><span>// trading record</span><span class="aside" id="updated"></span></div>
-    <h1>Every trade we take.<em>Published as it happens.</em></h1>
-    <p class="lede">We run each strategy in the open across US equities and crypto. Some trade on a broker's paper account, some in simulation, some with real money, and each is labelled. Every session is published, including losses and days with no trade.</p>
+    <h1>Paper + simulated trading.</h1>
+    <p class="lede">Our strategies across US equities and crypto, updated every night.</p>
   </div>
 
   <section id="equities">
@@ -185,7 +185,7 @@
       </table>
     </div>
     <button class="btn" id="t-more" style="display:none"></button>
-    <p class="fine">Capital at risk is the most a position could lose: the premium paid for a bought straddle, or the wider wing less the credit received for a sold iron fly. FWD-ALT-1 is simulated and sized to a $150 ticket, so its return is measured against that ticket. P&amp;L is before fees unless noted.</p>
+    <p class="fine">An IDX V1 position is the straddles opened together plus the SPY iron fly that hedges them, so its return counts both sides. Its capital at risk is the sum over the legs: the premium paid for each straddle, plus the wider wing less the credit received for the fly. FWD-ALT-1 is simulated and sized to a $150 ticket, so its return is measured against that ticket. P&amp;L is before fees unless noted.</p>
   </section>
 
   <section id="method">
@@ -251,6 +251,35 @@ document.addEventListener("mousemove", e => {
   const w = tip.offsetWidth, x = Math.min(e.clientX + 14, innerWidth - w - 8);
   tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px";
 });
+
+// ---- positions: legs that belong together (an IDX cell: its straddles plus the SPY fly hedging them) count as one ----
+function packages(trades) {
+  const by = new Map();
+  for (const r of trades) {
+    const k = r.lane + "|" + (r.group || r.trade_id);
+    if (!by.has(k)) by.set(k, []);
+    by.get(k).push(r);
+  }
+  return [...by.values()].map(legs => {
+    const filled = legs.filter(l => num(l.entry) != null);
+    const r0 = legs[0];
+    if (legs.length === 1) return { ...r0, legs };
+    const open = filled.some(l => num(l.pnl) == null && !String(l.status).startsWith("closed"));
+    const risk = filled.reduce((s, l) => s + (num(l.risk) || 0), 0);
+    const pnl = open || !filled.length ? null : filled.reduce((s, l) => s + (num(l.pnl) || 0), 0);
+    const names = filled.filter(l => !/SPY iron fly/.test(l.position)).map(l => l.symbol + (+l.qty > 1 ? ` ×${l.qty}` : ""));
+    const hedge = filled.some(l => /SPY iron fly/.test(l.position));
+    return {
+      lane: r0.lane, trade_id: r0.group, group: r0.group, legs, symbol: names.map(n => n.split(" ")[0]).join(" "),
+      opened: legs.map(l => l.opened).sort()[0],
+      closed: open || !filled.length ? "" : filled.map(l => l.closed).sort().at(-1),
+      position: filled.length ? `Long ${names.join(", ")} straddle${names.length > 1 ? "s" : ""}${hedge ? " + SPY fly hedge" : ""}` : "Not filled",
+      qty: 1, entry: filled.length ? 1 : null, risk: risk || null, pnl,
+      return_pct: pnl != null && risk ? pnl / risk * 100 : null,
+      status: !filled.length ? "not filled" : open ? "open" : "closed", note: "",
+    };
+  });
+}
 
 // ---- per-strategy numbers, from closed positions ----
 function stats(lane, trades, days) {
@@ -368,7 +397,7 @@ function activity(lanes, days, trades) {
 }
 
 const MODE = {};
-function market(el, key, lanes, days, trades) {
+function market(el, key, lanes, days, trades, legs) {
   const ls = lanes.filter(l => l.market === key);
   if (!ls.length) { el.innerHTML = `<p class="empty">No strategies published yet.</p>`; return; }
   MODE[key] = MODE[key] || "usd";
@@ -385,7 +414,7 @@ function market(el, key, lanes, days, trades) {
     <div class="cards">${ls.map((l, i) => card(l, st[i])).join("")}</div>
     <h3><span>Cumulative result</span><span class="seg"><button data-m="usd">US dollars</button><button data-m="pct">Return on capital</button></span></h3>
     <div class="chart-box"></div>
-    ${activity(ls, days, trades)}`;
+    ${activity(ls, days, legs)}`;
   const draw = () => {
     el.querySelector(".chart-box").innerHTML = chart(ls, trades, MODE[key]);
     el.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.m === MODE[key]));
@@ -407,12 +436,13 @@ function tradesTable(lanes, trades) {
   $("t-more").onclick = () => { SHOW_ALL = true; tradesTable(lanes, trades); };
   $("t-rows").innerHTML = shown.map(r => {
     const l = L[r.lane], qty = +r.qty > 1 ? ` ×${r.qty}` : "";
-    const tipT = `<b>${esc(r.position)}${qty}</b><br><span class='m'>Entry</span> ${num(r.entry) == null ? "not filled" : "$" + fx(r.entry, 2)}${num(r.exit) != null ? ` · <span class='m'>exit</span> $${fx(r.exit, 2)}` : ""}${num(r.fees) ? `<br><span class='m'>Fees</span> $${fx(r.fees, 2)}` : ""}${r.note ? `<br><span class='m'>${esc(r.note)}</span>` : ""}`;
+    const leg = x => `${esc(x.position)}${+x.qty > 1 ? ` ×${x.qty}` : ""}<br><span class='m'>entry</span> ${num(x.entry) == null ? "not filled" : "$" + fx(x.entry, 2)}${num(x.exit) != null ? ` · <span class='m'>exit</span> $${fx(x.exit, 2)}` : ""}${num(x.risk) ? ` · <span class='m'>at risk</span> $${fx(x.risk)}` : ""}${num(x.pnl) != null ? ` · ${usd(x.pnl)}` : ""}${num(x.fees) ? `<br><span class='m'>fees</span> $${fx(x.fees, 2)}` : ""}${x.note ? `<br><span class='m'>${esc(x.note)}</span>` : ""}`;
+    const tipT = r.legs && r.legs.length > 1 ? `<b>${esc(r.position)}</b>` + r.legs.map(x => `<br><br>${leg(x)}`).join("") : `<b>${esc(r.position)}${qty}</b><br>` + leg(r).split("<br>").slice(1).join("<br>");
     const closed = r.closed ? `${dshort(r.closed)}<span class="sub">${esc(r.status)}</span>` : `<span class="muted">${esc(r.status || "open")}</span>`;
     return `<tr>
       <td class="l">${dshort(r.opened)}</td>
       <td class="l">${esc(l.name)}<span class="sub">${esc(MONEY[l.money])}</span></td>
-      <td class="l pos-cell" data-tip="${tipT}">${esc(r.position)}${qty}</td>
+      <td class="l pos-cell" data-tip="${tipT}">${esc(r.position)}${r.legs && r.legs.length > 1 ? "" : qty}</td>
       <td>${num(r.risk) ? "$" + fx(r.risk) : "–"}</td>
       <td>${usdc(r.pnl, 2)}</td><td>${pctc(r.return_pct)}</td>
       <td class="l">${closed}</td></tr>`;
@@ -424,11 +454,12 @@ Promise.all([load("data/lanes.csv"), load("data/daily.csv"), load("data/trades.c
   if (updated.trim()) $("updated").textContent = `updated ${updated.trim()}`;
   const ids = new Set(lanes.map(l => l.lane));
   days = days.filter(r => ids.has(r.lane)); trades = trades.filter(r => ids.has(r.lane));
-  market($("eq-body"), "us_equities", lanes, days, trades);
-  market($("cr-body"), "crypto", lanes, days, trades);
+  const pos = packages(trades);
+  market($("eq-body"), "us_equities", lanes, days, pos, trades);
+  market($("cr-body"), "crypto", lanes, days, pos, trades);
   lanes.forEach(l => $("f-lane").add(new Option(l.name, l.lane)));
-  $("f-lane").onchange = $("f-money").onchange = $("f-unfilled").onchange = () => { SHOW_ALL = false; tradesTable(lanes, trades); };
-  tradesTable(lanes, trades);
+  $("f-lane").onchange = $("f-money").onchange = $("f-unfilled").onchange = () => { SHOW_ALL = false; tradesTable(lanes, pos); };
+  tradesTable(lanes, pos);
   $("lanes").innerHTML = lanes.map(l => `<tr><td class="l">${esc(l.name)}</td><td class="l">${l.market === "crypto" ? "Crypto" : "US equities"}</td><td class="l">${tag(l.money)}</td>
     <td class="l">${esc(l.venue)}</td><td class="l">${dshort(l.started)}</td><td class="desc">${esc(l.description)}</td></tr>`).join("");
   const names = new Set(lanes.map(l => l.name));
