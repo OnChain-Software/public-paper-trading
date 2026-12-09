@@ -32,10 +32,10 @@ idx-v1,2026-10-29,no_trade,0.0,0.0,,
 idx-v1,2026-10-30,no_trade,0.0,0.0,,
 idx-v1,2026-11-02,no_trade,0.0,0.0,,
 idx-v1,2026-11-03,no_trade,0.0,0.0,,
-idx-v1,2026-11-04,traded,0.0,0.0,,entries: INTC T
+idx-v1,2026-11-04,no_fill,0.0,0.0,,signal for INTC T; no orders filled
 idx-v1,2026-11-05,no_trade,0.0,0.0,,exits only
-idx-v1,2026-11-06,traded,0.0,0.0,,entries: INTC
-idx-v1,2026-11-09,traded,0.0,0.0,,entries: INTC MRVL
+idx-v1,2026-11-06,no_fill,0.0,0.0,,signal for INTC; no orders filled
+idx-v1,2026-11-09,traded,0.0,0.0,,opened: INTC MRVL
 idx-v1,2026-11-10,no_trade,0.0,0.0,,
 idx-v1,2026-11-11,no_trade,0.0,0.0,0.0,
 idx-v1,2026-11-12,no_trade,-716.0,-716.0,0.0,exits only
@@ -43,9 +43,9 @@ idx-v1,2026-11-13,no_trade,822.0,106.0,-0.39,
 idx-v1,2026-11-16,no_trade,415.56,521.56,0.0,
 idx-v1,2026-11-17,no_trade,0.0,521.56,-1.56,
 idx-v1,2026-11-18,no_trade,0.0,521.56,0.0,
-idx-v1,2026-11-19,traded,0.0,521.56,0.0,entries: AAPL ORCL QCOM
+idx-v1,2026-11-19,traded,0.0,521.56,0.0,opened: AAPL ORCL QCOM
 idx-v1,2026-11-20,no_trade,0.0,521.56,-0.52,
-idx-v1,2026-11-23,traded,0.0,521.56,0.0,entries: AAPL NKE
+idx-v1,2026-11-23,traded,0.0,521.56,0.0,opened: AAPL NKE
 idx-v1,2026-11-24,no_trade,0.0,521.56,-0.42,
 idx-v1,2026-11-25,no_trade,-1359.0,-837.44,0.0,exits only
 idx-v1,2026-11-27,no_trade,2282.0,1444.56,0.0,
@@ -62,213 +62,3 @@ pe1,2026-12-03,no_trade,0.0,0.0,,
 pe1,2026-12-04,traded,-24.56,-24.56,,AAPL probe
 pe1,2026-12-07,no_trade,0.0,-24.56,,no entries: no sealed intent file /home/ocs/data/idx-paper/sessions/2026-12-07/intents.json
 pe1,2026-12-08,no_trade,0.0,-24.56,,signal: no trade
-rfw30,2026-08-17,traded,,0.0,,entered ETH
-rfw30,2026-08-18,traded,,0.0,,entered BTC ETH
-rfw30,2026-08-19,traded,,0.0,,entered BTC ETH
-rfw30,2026-08-20,traded,,0.0,,entered ETH
-rfw30,2026-08-21,traded,,0.0,,entered BTC ETH
-rfw30,2026-08-22,traded,,0.0,,entered BTC ETH
-rfw30,2026-08-23,traded,,0.0,,entered BTC
-rfw30,2026-08-24,no_trade,,0.0,,abstained
-rfw30,2026-08-25,no_trade,,0.0,,abstained
-rfw30,2026-08-26,traded,,0.0,,entered BTC ETH
-rfw30,2026-08-27,traded,,0.0,,entered BTC
-rfw30,2026-08-28,traded,,0.0,,entered BTC ETH
-rfw30,2026-08-29,no_trade,,0.0,,abstained
-rfw30,2026-08-31,no_trade,,0.0,,abstained
-rfw30,2026-09-01,traded,,0.0,,entered BTC ETH
-rfw30,2026-09-02,traded,,0.0,,entered BTC ETH
-rfw30,2026-09-03,settlement,-1287.5528,-1287.5528,,
-rfw30,2026-09-04,traded,0.0,-1287.5528,,entered BTC ETH
-rfw30,2026-09-05,no_trade,-148.2571,-1435.8099,,abstained
-rfw30,2026-09-06,traded,-26.3657,-1462.1755,,entered ETH
-rfw30,2026-09-07,traded,-120.2433,-1582.4188,,entered ETH
-rfw30,2026-09-08,traded,-748.3779,-2330.7968,,entered BTC
-rfw30,2026-09-09,traded,-255.9357,-2586.7325,,entered BTC
-rfw30,2026-09-10,no_trade,-7.0204,-2593.7529,,abstained
-rfw30,2026-09-11,traded,-23.1079,-2616.8608,,entered BTC ETH
-rfw30,2026-09-12,no_trade,196.7633,-2420.0974,,abstained
-rfw30,2026-09-13,no_trade,0.0,-2420.0974,,abstained
-rfw30,2026-09-14,traded,-13.7511,-2433.8485,,entered BTC
-rfw30,2026-09-15,no_trade,17.4233,-2416.4252,,abstained
-rfw30,2026-09-16,settlement,0.0,-2416.4252,,
-rfw30,2026-09-17,traded,-23.8722,-2440.2974,,entered BTC ETH
-rfw30,2026-09-18,no_trade,176.2295,-2264.068,,abstained
-rfw30,2026-09-19,traded,-14.035,-2278.1029,,entered ETH
-rfw30,2026-09-20,traded,100.913,-2177.1899,,entered BTC ETH
-rfw30,2026-09-21,traded,371.5648,-1805.6251,,entered ETH
-rfw30,2026-09-22,traded,61.7288,-1743.8963,,entered BTC ETH
-rfw30,2026-09-23,traded,-334.2961,-2078.1924,,entered BTC ETH
-rfw30,2026-09-24,no_trade,128.4724,-1949.72,,abstained
-rfw30,2026-09-25,traded,-14.0512,-1963.7712,,entered BTC
-rfw30,2026-09-26,no_trade,240.422,-1723.3492,,abstained
-rfw30,2026-09-27,no_trade,0.0,-1723.3492,,abstained
-rfw30,2026-09-28,traded,-10.158,-1733.5072,,entered ETH
-rfw30,2026-09-29,traded,133.4362,-1600.071,,entered BTC
-rfw30,2026-09-30,no_trade,-107.8522,-1707.9232,,abstained
-rfw30,2026-10-01,no_trade,0.0,-1707.9232,,abstained
-rfw30,2026-10-02,traded,-13.1441,-1721.0673,,entered BTC
-rfw30,2026-10-03,no_trade,-46.0501,-1767.1174,,abstained
-rfw30,2026-10-04,traded,-17.5938,-1784.7112,,entered ETH
-rfw30,2026-10-05,no_trade,24.913,-1759.7982,,abstained
-rfw30,2026-10-06,no_trade,0.0,-1759.7982,,abstained
-rfw30,2026-10-07,no_trade,0.0,-1759.7982,,abstained
-rfw30,2026-10-08,no_trade,0.0,-1759.7982,,abstained
-rfw30,2026-10-09,no_trade,0.0,-1759.7982,,abstained
-rfw30,2026-10-10,no_trade,0.0,-1759.7982,,abstained
-rfw30,2026-10-11,traded,-18.468,-1778.2662,,entered BTC
-rfw30,2026-10-12,no_trade,-81.8675,-1860.1338,,abstained
-rfw30,2026-10-13,traded,-10.945,-1871.0787,,entered ETH
-rfw30,2026-10-14,no_trade,-138.2878,-2009.3665,,abstained
-rfw30,2026-10-15,traded,-8.4219,-2017.7884,,entered ETH
-rfw30,2026-10-16,traded,123.2677,-1894.5206,,entered ETH
-rfw30,2026-10-17,no_trade,-179.6471,-2074.1677,,abstained
-rfw30,2026-10-18,no_trade,0.0,-2074.1677,,abstained
-rfw30,2026-10-19,no_trade,0.0,-2074.1677,,abstained
-rfw30,2026-10-20,no_trade,0.0,-2074.1677,,abstained
-rfw30,2026-10-21,traded,-25.5233,-2099.691,,entered BTC ETH
-rfw30,2026-10-22,traded,591.0882,-1508.6029,,entered BTC
-rfw30,2026-10-23,no_trade,0.0,-1508.6029,,abstained
-rfw30,2026-10-24,no_trade,0.0,-1508.6029,,abstained
-rfw30,2026-10-25,traded,-27.8587,-1536.4616,,entered BTC ETH
-rfw30,2026-10-26,traded,98.6207,-1437.8409,,entered ETH
-rfw30,2026-10-27,no_trade,-248.9368,-1686.7776,,abstained
-rfw30,2026-10-28,traded,-24.635,-1711.4127,,entered BTC ETH
-rfw30,2026-10-29,no_trade,-66.365,-1777.7777,,abstained
-rfw30,2026-10-30,traded,-7.6434,-1785.4211,,entered ETH
-rfw30,2026-10-31,traded,-312.7778,-2098.1989,,entered BTC ETH
-rfw30,2026-11-01,traded,-14.5995,-2112.7984,,entered BTC ETH
-rfw30,2026-11-02,traded,59.3705,-2053.4279,,entered BTC
-rfw30,2026-11-03,traded,18.734,-2034.6939,,entered BTC ETH
-rfw30,2026-11-04,traded,188.671,-1846.0229,,entered ETH
-rfw30,2026-11-05,no_trade,-38.7061,-1884.729,,abstained
-rfw30,2026-11-06,traded,-22.0331,-1906.7621,,entered BTC ETH
-rfw30,2026-11-07,no_trade,284.3664,-1622.3956,,abstained
-rfw30,2026-11-08,traded,-30.2922,-1652.6879,,entered BTC ETH
-rfw30,2026-11-09,traded,-838.4615,-2491.1494,,entered BTC
-rfw30,2026-11-10,traded,-137.1399,-2628.2892,,entered ETH
-rfw30,2026-11-11,traded,-11.556,-2639.8452,,entered BTC
-rfw30,2026-11-12,traded,-206.8606,-2846.7059,,entered BTC
-rfw30,2026-11-13,no_trade,43.8192,-2802.8867,,abstained
-rfw30,2026-11-14,traded,-10.3671,-2813.2537,,entered ETH
-rfw30,2026-11-15,traded,273.9308,-2539.3229,,entered BTC ETH
-rfw30,2026-11-16,traded,103.6911,-2435.6318,,entered BTC ETH
-rfw30,2026-11-17,traded,-472.0048,-2907.6366,,entered BTC
-rfw30,2026-11-18,traded,-295.6233,-3203.2599,,entered BTC
-rfw30,2026-11-19,traded,118.2715,-3084.9884,,entered ETH
-rfw30,2026-11-20,traded,-21.5719,-3106.5603,,entered BTC ETH
-rfw30,2026-11-21,traded,-565.0484,-3671.6087,,entered ETH
-rfw30,2026-11-22,traded,-25.6139,-3697.2225,,entered BTC ETH
-rfw30,2026-11-23,no_trade,-264.1362,-3961.3587,,abstained
-rfw30,2026-11-24,settlement,0.0,-3961.3587,,
-rfw30,2026-11-25,settlement,0.0,-3961.3587,,
-vt1,2026-08-18,traded,0.5521,0.5521,,unmanaged +0.26%
-vt1,2026-08-19,traded,15.1051,15.6572,,unmanaged +11.74%
-vt1,2026-08-20,traded,5.0338,20.691,,unmanaged +4.22%
-vt1,2026-08-21,traded,8.3492,29.0402,,unmanaged +7.44%
-vt1,2026-08-22,traded,-2.8888,26.1514,,unmanaged -2.56%
-vt1,2026-08-23,traded,1.9337,28.0851,,unmanaged +1.18%
-vt1,2026-08-24,traded,0.8011,28.8862,,unmanaged +1.14%
-vt1,2026-08-25,traded,-1.7749,27.1113,,unmanaged -1.11%
-vt1,2026-08-26,traded,1.8697,28.981,,unmanaged +1.58%
-vt1,2026-08-27,traded,1.2987,30.2797,,unmanaged +0.95%
-vt1,2026-08-28,traded,-3.0767,27.2029,,unmanaged -2.88%
-vt1,2026-08-29,traded,1.102,28.3049,,unmanaged +0.46%; 23 of 24 hours
-vt1,2026-08-30,traded,-0.2265,28.0784,,unmanaged -1.25%
-vt1,2026-08-31,traded,1.7188,29.7972,,unmanaged +1.65%
-vt1,2026-09-01,traded,-2.2294,27.5678,,unmanaged -1.61%
-vt1,2026-09-02,traded,-0.9881,26.5797,,unmanaged -0.70%
-vt1,2026-09-03,traded,6.3158,32.8955,,unmanaged +4.82%
-vt1,2026-09-04,traded,-3.4155,29.48,,unmanaged -1.97%
-vt1,2026-09-05,traded,1.3377,30.8177,,unmanaged +0.61%
-vt1,2026-09-06,traded,1.5183,32.336,,unmanaged +0.86%
-vt1,2026-09-07,traded,-1.8457,30.4903,,unmanaged -1.09%
-vt1,2026-09-08,traded,-1.7088,28.7815,,unmanaged -0.51%
-vt1,2026-09-09,traded,-0.7171,28.0644,,unmanaged -0.44%
-vt1,2026-09-10,traded,-3.7429,24.3215,,unmanaged -1.62%
-vt1,2026-09-11,traded,2.4456,26.7671,,unmanaged +1.99%
-vt1,2026-09-12,traded,0.4626,27.2298,,unmanaged +0.22%
-vt1,2026-09-13,traded,-2.9819,24.2478,,unmanaged -1.28%
-vt1,2026-09-14,traded,2.9983,27.2461,,unmanaged +1.67%
-vt1,2026-09-15,traded,-4.648,22.5981,,unmanaged -3.99%
-vt1,2026-09-16,traded,0.7561,23.3542,,unmanaged +0.84%
-vt1,2026-09-17,traded,0.7497,24.1039,,unmanaged +0.67%
-vt1,2026-09-18,traded,6.4785,30.5824,,unmanaged +6.17%
-vt1,2026-09-19,traded,0.6387,31.2211,,unmanaged +0.51%
-vt1,2026-09-20,traded,-0.5818,30.6393,,unmanaged +0.30%
-vt1,2026-09-21,traded,5.4568,36.0961,,unmanaged +5.56%
-vt1,2026-09-22,traded,-0.6422,35.4539,,unmanaged -0.64%
-vt1,2026-09-23,traded,-1.5239,33.9299,,unmanaged -2.17%
-vt1,2026-09-24,traded,-0.4189,33.511,,unmanaged +0.03%
-vt1,2026-09-25,traded,0.3577,33.8687,,unmanaged -0.15%
-vt1,2026-09-26,traded,0.3991,34.2678,,unmanaged +0.29%
-vt1,2026-09-27,traded,0.3642,34.632,,unmanaged -0.11%
-vt1,2026-09-28,traded,-1.4127,33.2193,,unmanaged -0.77%; 22 of 24 hours
-vt1,2026-09-29,traded,-0.7393,32.48,,unmanaged -1.17%; 22 of 24 hours
-vt1,2026-09-30,traded,1.514,33.994,,unmanaged +0.55%; 22 of 24 hours
-vt1,2026-10-01,traded,1.4744,35.4684,,unmanaged +1.13%
-vt1,2026-10-02,traded,1.1138,36.5822,,unmanaged -0.89%
-vt1,2026-10-03,traded,1.2914,37.8736,,unmanaged +0.53%
-vt1,2026-10-04,traded,3.8849,41.7585,,unmanaged +1.67%
-vt1,2026-10-05,traded,-0.6376,41.1209,,unmanaged -0.63%
-vt1,2026-10-06,traded,-0.3572,40.7637,,unmanaged -0.41%
-vt1,2026-10-07,traded,-6.6128,34.1509,,unmanaged -3.67%
-vt1,2026-10-08,traded,-3.5898,30.5611,,unmanaged -2.73%
-vt1,2026-10-09,traded,1.3629,31.924,,unmanaged +0.69%
-vt1,2026-10-10,traded,1.7658,33.6898,,unmanaged +0.62%
-vt1,2026-10-11,traded,2.3856,36.0754,,unmanaged +1.06%
-vt1,2026-10-12,traded,-3.4449,32.6305,,unmanaged -2.89%
-vt1,2026-10-13,traded,1.5121,34.1426,,unmanaged +1.85%
-vt1,2026-10-14,traded,-2.2164,31.9262,,unmanaged -2.47%
-vt1,2026-10-15,traded,-2.4961,29.4301,,unmanaged -1.56%; 23 of 24 hours
-vt1,2026-10-16,traded,-0.1158,29.3143,,unmanaged -0.64%; 23 of 24 hours
-vt1,2026-10-17,traded,-1.5464,27.7679,,unmanaged -0.53%
-vt1,2026-10-18,traded,0.6302,28.3982,,unmanaged +0.58%
-vt1,2026-10-19,traded,-0.5216,27.8766,,unmanaged -0.31%; 23 of 24 hours
-vt1,2026-10-20,traded,0.8329,28.7095,,unmanaged +1.48%
-vt1,2026-10-21,traded,0.7678,29.4772,,unmanaged +1.18%
-vt1,2026-10-22,traded,-4.4992,24.978,,unmanaged -3.43%
-vt1,2026-10-23,traded,-1.2622,23.7158,,unmanaged -0.13%
-vt1,2026-10-24,traded,-1.4344,22.2814,,unmanaged -0.80%
-vt1,2026-10-25,traded,-2.3434,19.9381,,unmanaged -1.03%
-vt1,2026-10-26,traded,-0.5459,19.3922,,unmanaged -0.11%
-vt1,2026-10-27,traded,0.9217,20.3139,,unmanaged +0.96%
-vt1,2026-10-28,traded,0.682,20.9959,,unmanaged +0.56%
-vt1,2026-10-29,traded,-6.3115,14.6844,,unmanaged -4.53%
-vt1,2026-10-30,traded,0.2063,14.8907,,unmanaged -0.43%
-vt1,2026-10-31,traded,0.6935,15.5842,,unmanaged +0.33%
-vt1,2026-11-01,traded,2.0855,17.6697,,unmanaged +1.20%
-vt1,2026-11-02,traded,-2.0666,15.6031,,unmanaged -1.83%; 23 of 24 hours
-vt1,2026-11-03,traded,0.3479,15.951,,unmanaged +0.91%
-vt1,2026-11-04,traded,4.7039,20.6549,,unmanaged +5.15%
-vt1,2026-11-05,traded,-5.4692,15.1857,,unmanaged -6.81%
-vt1,2026-11-06,traded,-0.1084,15.0774,,unmanaged +0.04%; 23 of 24 hours
-vt1,2026-11-07,traded,-0.2845,14.7928,,unmanaged -0.01%
-vt1,2026-11-08,traded,-5.6267,9.1661,,unmanaged -3.10%; 22 of 24 hours
-vt1,2026-11-09,traded,-0.6126,8.5535,,unmanaged -0.34%; 21 of 24 hours
-vt1,2026-11-10,traded,-2.8725,5.681,,unmanaged -2.87%; 23 of 24 hours
-vt1,2026-11-11,traded,-1.0505,4.6305,,unmanaged -0.41%; 22 of 24 hours
-vt1,2026-11-12,traded,-3.0743,1.5562,,unmanaged -2.63%
-vt1,2026-11-13,traded,-2.9488,-1.3926,,unmanaged -4.29%
-vt1,2026-11-14,traded,-5.3847,-6.7773,,unmanaged -7.73%
-vt1,2026-11-15,traded,0.7255,-6.0518,,unmanaged +3.02%
-vt1,2026-11-16,traded,-1.1335,-7.1853,,unmanaged -0.71%
-vt1,2026-11-17,traded,0.755,-6.4303,,unmanaged +0.85%; 23 of 24 hours
-vt1,2026-11-18,traded,-2.5266,-8.957,,unmanaged -3.16%; 20 of 24 hours
-vt1,2026-11-19,traded,-0.452,-9.4089,,unmanaged -1.16%
-vt1,2026-11-20,traded,-3.4308,-12.8397,,unmanaged -7.29%; 20 of 24 hours
-vt1,2026-11-21,traded,0.338,-12.5017,,unmanaged +3.04%
-vt1,2026-11-22,traded,1.7313,-10.7704,,unmanaged +2.31%; 23 of 24 hours
-vt1,2026-11-23,traded,1.5004,-9.27,,unmanaged +0.85%; 14 of 24 hours
-vt1,2026-11-27,traded,-3.0606,-12.3307,,unmanaged -3.24%; 19 of 24 hours
-vt1,2026-11-28,traded,-1.8832,-14.2139,,unmanaged -1.06%
-vt1,2026-11-29,traded,-0.0602,-14.2741,,unmanaged +0.85%
-vt1,2026-11-30,traded,-0.396,-14.6701,,unmanaged -0.10%
-vt1,2026-12-01,traded,0.3781,-14.292,,unmanaged +0.03%; 23 of 24 hours
-vt1,2026-12-02,traded,-0.884,-15.176,,unmanaged -1.18%
-vt1,2026-12-03,traded,-6.6771,-21.8531,,unmanaged -5.97%
-vt1,2026-12-04,traded,-4.0547,-25.9078,,unmanaged -13.25%
-vt1,2026-12-05,traded,-1.5516,-27.4594,,unmanaged -6.08%
-vt1,2026-12-06,traded,3.3299,-24.1294,,unmanaged +6.73%; 21 of 24 hours
-vt1,2026-12-07,traded,0.4469,-23.6825,,unmanaged +0.87%; 23 of 24 hours
-vt1,2026-12-08,traded,0.1855,-23.497,,unmanaged +0.15%; 8 of 24 hours

@@ -3,132 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OCS Trading Record</title>
-<meta name="description" content="Every OnChain Software trading lane, paper, simulated and real money, across US equities and crypto. Every session is published, including days with losses and days with no trade.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070a">
+<title>Trading record · OCS Research</title>
+<meta name="description" content="Every strategy OCS Research runs across US equities and crypto, paper, simulated and real money. Every session is published, including losses and days with no trade.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0e0e4' d='M12 1h8v30h-8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f9f9f9; --surface:#ffffff; --fg:#191919; --muted:#666666; --line:#e7e7e7; --axis:#c2c2c2;
-          --ocs:#257de0; --ocs-soft:#9dc8f7; --mid:#efefef; --up:#006c10; --down:#c0331f;
-          --paper:#257de0; --sim:#7a5bd1; --real:#e76624; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0b0b0b; --surface:#191919; --fg:#efefef; --muted:#9c9c9c; --line:#303030; --axis:#474747;
-          --ocs:#338ced; --ocs-soft:#1757ac; --mid:#383838; --up:#53c556; --down:#f0705c;
-          --paper:#338ced; --sim:#9a80e6; --real:#e76624; } }
+  /* OCS Research theme (ocsresearch.au): dark only, square corners, hairlines, Inter 300 body, mono for anything measured. */
+  :root {
+    --bg:#06070a; --bg-2:#0a0b10; --fg:#f0f0f2; --muted:#8b97bc; --muted-2:#757b87; --deco:#43464d;
+    --border:rgba(255,255,255,.08); --border-strong:rgba(255,255,255,.16); --fill:rgba(255,255,255,.03); --fill-2:rgba(255,255,255,.06);
+    --up:#69ff6e; --down:#ef5f6c;
+    --s1:#f0f0f2; --s2:#8b97bc; --s3:#d6b46a; --s4:#74a7ff;
+    --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+    --pad-x:48px; --max-w:1180px; --sec-y:96px;
+  }
+  @media (max-width:900px) { :root { --pad-x:24px; --sec-y:64px; } }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:1040px; margin:0 auto; padding:28px 16px 64px; }
-  h1 { font-size:26px; margin:0 0 4px; }
-  h2 { font-size:19px; margin:0 0 2px; }
-  h3 { font-size:15px; margin:18px 0 6px; }
-  p { margin:6px 0; }
+  html { color-scheme:dark; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:300 16px/1.6 var(--font-body); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  ::selection { background:rgba(240,240,242,.18); }
+  a { color:inherit; text-decoration:none; transition:color .2s; }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
+  main { max-width:var(--max-w); margin:0 auto; padding:0 var(--pad-x) 96px; }
+  .mono { font-family:var(--font-mono); }
   .muted { color:var(--muted); }
-  .lede { max-width:720px; }
-  nav { display:flex; gap:16px; flex-wrap:wrap; margin:14px 0 4px; font-size:14px; }
-  section { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 18px 20px; margin-top:20px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:14px; }
-  .card { border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
-  .card .k { color:var(--muted); font-size:13px; display:flex; justify-content:space-between; gap:8px; align-items:center; }
-  .card .v { font-size:22px; font-weight:600; margin-top:2px; font-variant-numeric:tabular-nums; }
-  .card .s { color:var(--muted); font-size:13px; }
-  .card .t { font-weight:600; color:var(--fg); }
-  .badge { display:inline-block; font-size:11px; font-weight:600; padding:1px 7px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; }
-  .b-paper { color:var(--paper); } .b-simulated { color:var(--sim); } .b-real { color:var(--real); }
-  .pos { color:var(--up); } .neg { color:var(--down); }
-  .controls { display:flex; gap:8px; align-items:center; margin:12px 0 8px; flex-wrap:wrap; }
-  select { font:inherit; padding:4px 8px; background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:6px; }
-  .wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
-  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:14px; }
-  th, td { padding:7px 10px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
-  th { background:var(--bg); font-weight:600; }
+  .small { font-size:13px; }
+
+  /* header */
+  .bar { display:flex; justify-content:space-between; align-items:center; padding:28px 0; border-bottom:1px solid var(--border); }
+  .logo { display:flex; align-items:center; gap:12px; font-family:var(--font-mono); font-size:12px; letter-spacing:2.5px; text-transform:uppercase; }
+  .logo svg { height:22px; width:auto; }
+  .bar nav { display:flex; gap:28px; font-family:var(--font-mono); font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); }
+  .bar nav a:hover { color:var(--fg); }
+  @media (max-width:720px) { .bar nav { display:none; } }
+  .hero { padding:88px 0 24px; }
+  .eyebrow { color:var(--muted); font:11px var(--font-mono); letter-spacing:2px; margin-bottom:24px; display:flex; justify-content:space-between; gap:12px; }
+  .eyebrow .aside { color:var(--muted-2); letter-spacing:1.5px; }
+  h1 { font-weight:600; font-size:clamp(40px,6.4vw,68px); line-height:1.05; letter-spacing:-2px; margin:0; }
+  h1 em { display:block; font-style:italic; font-weight:400; color:var(--muted); }
+  .lede { color:var(--muted); font-size:18px; line-height:1.75; max-width:680px; margin:28px 0 0; }
+  h2 { font-weight:500; font-size:clamp(26px,3.6vw,40px); line-height:1.2; letter-spacing:-1px; margin:0 0 12px; }
+  h3 { font:500 12px var(--font-mono); letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin:56px 0 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  section { padding-top:var(--sec-y); }
+  section > p.intro { color:var(--muted); max-width:680px; margin:0; }
+
+  /* type labels: no pills, mono uppercase */
+  .tag { font:500 10.5px var(--font-mono); letter-spacing:1.8px; text-transform:uppercase; padding:3px 7px; border:1px solid var(--border-strong); color:var(--muted); white-space:nowrap; }
+  .tag.real { color:var(--fg); border-color:var(--fg); }
+
+  /* stat strip */
+  .strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; margin-top:48px; }
+  .stat { border-top:1px solid var(--border-strong); padding-top:14px; }
+  .stat .val { font:500 clamp(26px,3.4vw,34px)/1 var(--font-mono); }
+  .stat .lbl { margin-top:10px; color:var(--muted); font-size:12px; line-height:1.5; }
+  @media (max-width:720px) { .strip { grid-template-columns:1fr; gap:20px; } }
+
+  /* strategy cards */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:8px; margin-top:48px; }
+  .card { border:1px solid var(--border); padding:32px 28px 28px; display:flex; flex-direction:column; }
+  .card .head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-family:var(--font-mono); margin-bottom:16px; }
+  .card .name { font-size:20px; font-weight:500; color:var(--fg); }
+  .card .desc { color:var(--muted); font-size:14px; line-height:1.6; margin:0 0 24px; }
+  .card dl { display:grid; grid-template-columns:1fr 1fr; gap:20px 24px; margin:0 0 24px; }
+  .card dt { font:500 22px/1 var(--font-mono); color:var(--fg); }
+  .card dd { margin:8px 0 0; color:var(--muted); font-size:12px; }
+  .card .foot { margin-top:auto; border-top:1px dashed var(--border); padding-top:14px; color:var(--muted-2); font:12px/1.6 var(--font-mono); letter-spacing:.3px; }
+  .up { color:var(--up); } .down { color:var(--down); }
+
+  /* toggle */
+  .seg { display:inline-flex; border:1px solid var(--border-strong); }
+  .seg button { font:500 11px var(--font-mono); letter-spacing:1.5px; text-transform:uppercase; padding:7px 12px; border:0; background:transparent; color:var(--muted); cursor:pointer; transition:color .2s, background .2s; }
+  .seg button:hover { color:var(--fg); }
+  .seg button.on { background:var(--fg); color:var(--bg); }
+
+  /* chart */
+  .chart { width:100%; height:auto; display:block; }
+  .chart text { fill:var(--muted-2); font:11px var(--font-mono); }
+  .legend { display:flex; gap:24px; flex-wrap:wrap; font:12px var(--font-mono); color:var(--muted); margin:0 0 12px; align-items:center; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:8px; vertical-align:-1px; }
+
+  /* activity grid */
+  .grid { display:grid; gap:3px; overflow-x:auto; padding-bottom:4px; }
+  .grid .lab { font:12px var(--font-mono); color:var(--muted); padding-right:12px; display:flex; align-items:center; white-space:nowrap; }
+  .grid .day { font:10px var(--font-mono); color:var(--muted-2); text-align:left; white-space:nowrap; }
+  .cell { height:26px; min-width:14px; background:var(--fill-2); position:relative; }
+  .cell.none { background:transparent; }
+  .cell.missed { background:transparent; border:1px dashed var(--deco); }
+  .cell.nofill { background:repeating-linear-gradient(45deg, var(--fill-2) 0 3px, var(--deco) 3px 4px); }
+  .cell.open::after { content:""; position:absolute; left:50%; top:50%; width:6px; height:6px; margin:-3px 0 0 -3px; background:var(--fg); }
+  .cell:hover { outline:1px solid var(--fg); outline-offset:1px; }
+  .note-line { color:var(--muted-2); font:12px/1.6 var(--font-mono); margin-top:14px; }
+
+  /* trades */
+  .controls { display:flex; gap:12px; align-items:center; margin:32px 0 16px; flex-wrap:wrap; }
+  select { font:12px var(--font-mono); letter-spacing:.5px; padding:8px 10px; background:var(--bg); color:var(--fg); border:1px solid var(--border-strong); border-radius:0; }
+  label.chk { display:inline-flex; gap:8px; align-items:center; color:var(--muted); font:12px var(--font-mono); }
+  label.chk input { accent-color:var(--fg); }
+  .wrap { overflow-x:auto; border-top:1px solid var(--border-strong); border-bottom:1px solid var(--border-strong); }
+  table { border-collapse:collapse; width:100%; font:13px var(--font-mono); font-variant-numeric:tabular-nums; }
+  th, td { padding:14px 14px; border-bottom:1px dashed var(--border); text-align:right; white-space:nowrap; vertical-align:top; }
+  th { font-weight:500; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; padding-top:16px; }
+  th:first-child, td:first-child { padding-left:0; } th:last-child, td:last-child { padding-right:0; }
   th.l, td.l { text-align:left; }
-  td.wrapok { white-space:normal; min-width:280px; }
-  #lanes td:nth-child(4) { white-space:normal; min-width:130px; }
-  tr:last-child td { border-bottom:none; }
-  .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
-  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:8px 0; }
-  .grid { display:grid; gap:2px; margin-top:8px; overflow-x:auto; }
-  .grid .lab { font-size:12px; color:var(--muted); padding-right:8px; display:flex; align-items:center; white-space:nowrap; }
-  .grid .day { font-size:11px; color:var(--muted); text-align:center; }
-  .cell { height:22px; min-width:14px; border-radius:4px; }
-  .cell:hover { outline:2px solid var(--fg); outline-offset:1px; }
-  .chart { width:100%; height:auto; display:block; margin-top:6px; }
-  .chart text { fill:var(--muted); font-size:11px; font-family:inherit; }
-  #tip { position:fixed; pointer-events:none; background:var(--fg); color:var(--bg); font-size:12px; padding:6px 8px; border-radius:6px; max-width:280px; display:none; z-index:5; }
-  details { margin-top:12px; }
-  summary { cursor:pointer; font-weight:600; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
-  a { color:inherit; }
-  ul { padding-left:20px; margin:6px 0; }
-  .note { border-left:3px solid var(--axis); padding:2px 0 2px 10px; margin:10px 0; font-size:14px; }
-  .empty { color:var(--muted); font-size:14px; padding:6px 0; }
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr:hover td { background:var(--fill); }
+  td .sub { display:block; color:var(--muted-2); font-size:11px; margin-top:3px; letter-spacing:.3px; }
+  td.pos-cell { color:var(--fg); }
+  td.desc { white-space:normal; min-width:280px; font:300 14px/1.6 var(--font-body); color:var(--muted); text-align:left; }
+  .btn { font:500 11px var(--font-mono); letter-spacing:1.5px; text-transform:uppercase; padding:12px 18px; background:rgba(255,255,255,.02); color:var(--fg); border:1px solid var(--border-strong); cursor:pointer; margin-top:20px; transition:background .2s; }
+  .btn:hover { background:rgba(255,255,255,.06); }
+  .fine { color:var(--muted-2); font-size:13px; line-height:1.6; margin-top:16px; max-width:760px; }
+
+  /* method */
+  .rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:8px; margin-top:40px; }
+  .rule { border:1px solid var(--border); padding:28px 28px 30px; }
+  .rule .k { font:500 12px var(--font-mono); letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  .rule p { margin:0; color:var(--muted); font-size:15px; line-height:1.65; }
+  .notes { margin-top:8px; }
+  .notes .row { display:grid; grid-template-columns:120px 1fr; gap:16px; border-bottom:1px dashed var(--border); padding:12px 0; font-family:var(--font-mono); }
+  .notes .row .d { color:var(--fg); font-size:13px; } .notes .row .t { color:var(--muted); font-size:12px; line-height:1.6; }
+  .empty { color:var(--muted); font:13px var(--font-mono); padding:8px 0; }
+
+  footer { margin-top:120px; padding-top:28px; border-top:1px solid var(--border); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font:12px var(--font-mono); letter-spacing:1.5px; color:var(--muted-2); text-transform:uppercase; }
+  #tip { position:fixed; pointer-events:none; background:var(--bg-2); color:var(--fg); border:1px solid var(--border-strong); font:12px/1.55 var(--font-mono); padding:10px 12px; max-width:320px; display:none; z-index:5; }
+  #tip b { font-weight:500; }
+  #tip .m { color:var(--muted); }
+
+  .rise { opacity:0; transform:translateY(14px); animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes rise { to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .rise { animation:none; opacity:1; transform:none; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>OCS Trading Record</h1>
-  <p class="muted lede">Every trading lane OnChain Software runs across US equities and crypto, in one public record. Each lane is labelled <span class="badge b-paper">Paper</span> (real broker, paper account), <span class="badge b-simulated">Simulated</span> (our own fills against market prices) or <span class="badge b-real">Real money</span>. Every session is published, including losing days and days with no trade.</p>
-  <p class="muted" id="updated" style="font-size:13px"></p>
-  <nav><a href="#equities">US equities</a><a href="#crypto">Crypto</a><a href="#trades">Every trade</a><a href="#method">How it works</a><a href="https://github.com/OnChain-Software/public-paper-trading">Data and code</a></nav>
+  <div class="bar">
+    <a class="logo" href="https://ocsresearch.au" aria-label="OCS Research">
+      <svg viewBox="40 16 34 68" aria-hidden="true"><path fill="#fff" d="M66 24H48v52h18z"/></svg>OCS Research
+    </a>
+    <nav><a href="#equities">US equities</a><a href="#crypto">Crypto</a><a href="#trades">Trades</a><a href="#method">Method</a><a href="https://github.com/OnChain-Software/public-paper-trading">Data</a></nav>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow"><span>// trading record</span><span class="aside" id="updated"></span></div>
+    <h1>Every trade we take.<em>Published as it happens.</em></h1>
+    <p class="lede">We run each strategy in the open across US equities and crypto. Some trade on a broker's paper account, some in simulation, some with real money, and each is labelled. Every session is published, including losses and days with no trade.</p>
+  </div>
 
   <section id="equities">
-    <h2>US equities</h2>
-    <p class="muted">Options and share books on US-listed names. Profit and loss in US dollars.</p>
-    <div id="eq-body"><p class="muted">Loading…</p></div>
+    <div class="eyebrow"><span>// 01 — us equities</span><span class="aside">options on US-listed names · USD</span></div>
+    <h2>US equities.</h2>
+    <div id="eq-body"><p class="empty">Loading…</p></div>
   </section>
 
   <section id="crypto">
-    <h2>Crypto</h2>
-    <p class="muted">Options and perpetual futures on crypto. Each lane states its own unit.</p>
-    <div id="cr-body"><p class="muted">Loading…</p></div>
+    <div class="eyebrow"><span>// 02 — crypto</span><span class="aside">options on crypto · USD</span></div>
+    <h2>Crypto.</h2>
+    <div id="cr-body"><p class="empty">Loading…</p></div>
   </section>
 
   <section id="trades">
-    <h2>Every trade</h2>
+    <div class="eyebrow"><span>// 03 — trades</span><span class="aside" id="t-count"></span></div>
+    <h2>Every position.</h2>
+    <p class="intro">Newest first. Return is P&amp;L divided by the capital the position put at risk. Hover a position for its entry and exit prices.</p>
     <div class="controls">
-      <label for="f-lane">Lane</label><select id="f-lane"><option value="">All lanes</option></select>
-      <label for="f-money">Type</label><select id="f-money"><option value="">All types</option><option value="paper">Paper</option><option value="simulated">Simulated</option><option value="real">Real money</option></select>
-      <span class="muted" id="t-count"></span>
+      <select id="f-lane" aria-label="Strategy"><option value="">All strategies</option></select>
+      <select id="f-money" aria-label="Type"><option value="">Paper, simulated and real</option><option value="paper">Paper</option><option value="simulated">Simulated</option><option value="real">Real money</option></select>
+      <label class="chk"><input type="checkbox" id="f-unfilled"> Include orders that did not fill</label>
     </div>
     <div class="wrap">
       <table>
         <thead><tr>
-          <th class="l">Opened</th><th class="l">Closed</th><th class="l">Lane</th><th class="l">Symbol</th><th class="l">Structure</th>
-          <th>Qty</th><th>Entry</th><th>Exit</th><th>P&amp;L</th><th>Fees</th><th class="l">Status</th>
+          <th class="l">Opened</th><th class="l">Strategy</th><th class="l">Position</th>
+          <th>At risk</th><th>P&amp;L</th><th>Return</th><th class="l">Closed</th>
         </tr></thead>
         <tbody id="t-rows"></tbody>
       </table>
     </div>
-    <p id="t-more-wrap" style="display:none;margin-top:8px"><button id="t-more" style="font:inherit;font-size:13px;padding:4px 10px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;cursor:pointer">Show all trades</button></p>
-    <p class="muted" style="font-size:13px">P&amp;L is in each lane's own unit (see the lane cards) and, unless marked, before fees. Open trades show no P&amp;L until they close.</p>
+    <button class="btn" id="t-more" style="display:none"></button>
+    <p class="fine">Capital at risk is the most a position could lose: the premium paid for a bought straddle, or the wider wing less the credit received for a sold iron fly. FWD-ALT-1 is simulated and sized to a $150 ticket, so its return is measured against that ticket. P&amp;L is before fees unless noted.</p>
   </section>
 
   <section id="method">
-    <h2>How it works</h2>
-    <ul>
-      <li><b>Paper:</b> orders go to a real broker's paper-trading account and are filled by that broker's simulator at live market prices. No money is at risk.</li>
-      <li><b>Simulated:</b> our own ledger fills each decision at recorded market prices, with stated costs. No orders are sent.</li>
-      <li><b>Real money:</b> live orders at a real venue. Figures are the venue's own fills.</li>
-      <li><b>Sessions:</b> each lane checks its signal on a fixed schedule. A session with no signal strong enough is published as <i>no trade</i>. Sessions the lane did not run are shown as <i>missed</i>.</li>
-      <li><b>Updates:</b> a script on our trading machine exports these files once a day after the US close and commits them here. The <a href="https://github.com/OnChain-Software/public-paper-trading/commits/main">commit history</a> is the record: published rows are never edited, and corrections get a dated note.</li>
-    </ul>
-    <h3>Lanes</h3>
+    <div class="eyebrow"><span>// 04 — method</span><span class="aside">how the record is kept</span></div>
+    <h2>How it works.</h2>
+    <div class="rules">
+      <div class="rule"><div class="k">Paper</div><p>Orders go to a real broker's paper-trading account and are filled by the broker's simulator at live prices. No money is at risk.</p></div>
+      <div class="rule"><div class="k">Simulated</div><p>Our own ledger fills each decision at recorded market prices, with stated costs. No orders are sent.</p></div>
+      <div class="rule"><div class="k">Real money</div><p>Live orders at a real venue, filled by that venue.</p></div>
+      <div class="rule"><div class="k">When P&amp;L counts</div><p>A position's P&amp;L is booked on the day it closes or expires, not the day it opens. A day that only opens positions shows none.</p></div>
+      <div class="rule"><div class="k">Return on capital at risk</div><p>Total P&amp;L of closed positions divided by the total capital those positions put at risk.</p></div>
+      <div class="rule"><div class="k">The record</div><p>A script on our trading machine exports these files every night after the US close and commits them to the <a href="https://github.com/OnChain-Software/public-paper-trading/commits/main" style="text-decoration:underline">public repository</a>. Corrections get a dated note.</p></div>
+    </div>
+    <h3>Strategies</h3>
     <div class="wrap"><table>
-      <thead><tr><th class="l">Lane</th><th class="l">Market</th><th class="l">Type</th><th class="l">Venue</th><th class="l">Since</th><th class="l">State</th><th class="l">What it does</th></tr></thead>
+      <thead><tr><th class="l">Strategy</th><th class="l">Market</th><th class="l">Type</th><th class="l">Venue</th><th class="l">Since</th><th class="l">What it does</th></tr></thead>
       <tbody id="lanes"></tbody>
     </table></div>
     <h3>Notes</h3>
-    <div id="notes"></div>
-    <p class="muted" style="margin-top:14px">Nothing here is financial advice. Past results, paper or real, do not predict future ones.</p>
+    <div class="notes" id="notes"></div>
   </section>
+
+  <footer><span>OCS Research</span><span>Not financial advice · Past results do not predict future ones</span></footer>
 </main>
 <div id="tip"></div>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const num = v => v === "" || v == null || isNaN(v) ? null : +v;
-const fmt = (v, d = 2) => num(v) == null ? "–" : (+v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fx = (v, d = 0) => (+v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 const MONEY = { paper: "Paper", simulated: "Simulated", real: "Real money" };
-const badge = m => `<span class="badge b-${esc(m)}">${esc(MONEY[m] || m)}</span>`;
+const tag = m => `<span class="tag ${m === "real" ? "real" : ""}">${esc(MONEY[m] || m)}</span>`;
+const sign = n => n > 0 ? "+" : n < 0 ? "−" : "";
+const cls = n => n > 0 ? "up" : n < 0 ? "down" : "";
+const usd = (v, d = 0) => { const n = num(v); return n == null ? "–" : `${sign(n)}$${fx(Math.abs(n), d)}`; };
+const usdc = (v, d = 0) => { const n = num(v); return n == null ? "–" : `<span class="${cls(n)}">${usd(n, d)}</span>`; };
+const pct = v => { const n = num(v); return n == null ? "–" : `${sign(n)}${fx(Math.abs(n), 1)}%`; };
+const pctc = v => { const n = num(v); return n == null ? "–" : `<span class="${cls(n)}">${pct(n)}</span>`; };
+const dshort = d => d ? new Date(d + "T00:00:00Z").toLocaleDateString("en-AU", { day: "numeric", month: "short", timeZone: "UTC" }) : "–";
 
-// CSV parser that handles quoted fields (notes can contain commas).
 function parse(text) {
   const rows = []; let row = [], f = "", q = false;
   for (let i = 0; i < text.length; i++) {
@@ -146,136 +243,198 @@ function parse(text) {
 const getText = url => fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(url); return r.text(); });
 const load = url => getText(url).then(parse).catch(() => []);
 
-// unit-aware money formatting
-function amt(v, lane) {
-  const n = num(v); if (n == null) return "–";
-  const u = lane?.unit || "USD", cls = n > 0 ? "pos" : n < 0 ? "neg" : "";
-  let s;
-  if (u === "pct") s = `${n >= 0 ? "+" : ""}${fmt(n, 2)}%`;
-  else if (u === "USD" || u.startsWith("USD")) s = `${n < 0 ? "−" : n > 0 ? "+" : ""}$${fmt(Math.abs(n), 2)}`;
-  else s = `${n >= 0 ? "+" : ""}${fmt(n, 4)} ${esc(u)}`;
-  return `<span class="${cls}">${s}</span>`;
-}
-const unitLabel = l => l.unit === "pct" ? "per cent return" : l.unit === "USD" ? "US dollars" : esc(l.unit_label || l.unit);
-
-// tooltip
 const tip = $("tip");
 document.addEventListener("mousemove", e => {
   const t = e.target.closest("[data-tip]");
   if (!t) { tip.style.display = "none"; return; }
   tip.innerHTML = t.dataset.tip; tip.style.display = "block";
-  const w = tip.offsetWidth, x = Math.min(e.clientX + 12, innerWidth - w - 8);
-  tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px";
+  const w = tip.offsetWidth, x = Math.min(e.clientX + 14, innerWidth - w - 8);
+  tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px";
 });
 
-function card(k, v, s) { return `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`; }
-
-function laneCard(l, days, trades) {
-  const d = days.filter(r => r.lane === l.lane).sort((a, b) => a.day.localeCompare(b.day));
-  const t = trades.filter(r => r.lane === l.lane);
+// ---- per-strategy numbers, from closed positions ----
+function stats(lane, trades, days) {
+  const t = trades.filter(r => r.lane === lane.lane);
   const closed = t.filter(r => num(r.pnl) != null);
-  const pnl = d.length && num(d.at(-1).cum_pnl) != null ? +d.at(-1).cum_pnl : closed.reduce((s, r) => s + +r.pnl, 0);
-  const traded = d.filter(r => r.status === "traded").length, sessions = d.filter(r => r.status !== "missed").length;
-  const wins = closed.filter(r => +r.pnl > 0).length;
-  const last = d.at(-1);
-  return `<div class="card">
-    <div class="k"><span class="t">${esc(l.name || l.lane)}</span>${badge(l.money)}</div>
-    <div class="v">${amt(pnl, l)}</div>
-    <div class="s">Cumulative P&amp;L in ${unitLabel(l)} since ${esc(l.started || (d[0]?.day ?? "–"))}.</div>
-    <div class="s">${traded} of ${sessions} session(s) traded · ${closed.length} closed trade(s)${closed.length ? `, ${wins} profitable` : ""}.</div>
-    <div class="s">${last ? `Last session ${esc(last.day)}: ${esc(last.status.replace("_", " "))}.` : "No sessions yet."} ${l.state && l.state !== "active" ? `<b>${esc(l.state)}</b>.` : ""}</div>
+  const withRisk = closed.filter(r => num(r.risk));
+  const atRisk = withRisk.reduce((s, r) => s + +r.risk, 0), pnlR = withRisk.reduce((s, r) => s + +r.pnl, 0);
+  const d = days.filter(r => r.lane === lane.lane).sort((a, b) => a.day.localeCompare(b.day));
+  return {
+    closed, pnl: closed.reduce((s, r) => s + +r.pnl, 0), atRisk, pnlR, roc: atRisk ? pnlR / atRisk * 100 : null,
+    wins: closed.filter(r => +r.pnl > 0).length,
+    open: t.filter(r => num(r.entry) != null && !r.closed).length,
+    sessions: d.filter(r => r.status !== "missed").length,
+    traded: d.filter(r => r.status === "traded").length,
+    last: d.at(-1),
+  };
+}
+
+const STATUS_WORD = { traded: "opened positions", no_trade: "no trade", no_fill: "signal, orders not filled", missed: "missed", settlement: "positions closed" };
+
+function card(l, s) {
+  const last = s.last ? `Last session ${dshort(s.last.day)} · ${esc(STATUS_WORD[s.last.status] || s.last.status)}` : "No sessions yet";
+  const state = l.state && l.state !== "active" ? ` · ${esc(l.state)}` : "";
+  return `<div class="card rise">
+    <div class="head"><span class="name">${esc(l.name)}</span>${tag(l.money)}</div>
+    <p class="desc">${esc(l.description)}</p>
+    <dl>
+      <div><dt>${s.closed.length ? usdc(s.pnl) : "–"}</dt><dd>P&amp;L, closed positions</dd></div>
+      <div><dt>${pctc(s.roc)}</dt><dd>Return on capital at risk</dd></div>
+      <div><dt>${s.closed.length}</dt><dd>Closed positions${s.closed.length ? `, ${s.wins} profitable` : ""}</dd></div>
+      <div><dt>${s.traded}<span class="muted" style="font-size:14px"> / ${s.sessions}</span></dt><dd>Sessions with a trade</dd></div>
+    </dl>
+    <div class="foot">${last}${s.open ? ` · ${s.open} open` : ""}${state}<br>${esc(l.venue)} · since ${dshort(l.started)}</div>
   </div>`;
 }
 
-// cumulative P&L line chart, one line per lane (same unit only)
-function chart(lanes, days) {
-  const series = lanes.map(l => ({ l, pts: days.filter(r => r.lane === l.lane && num(r.cum_pnl) != null).sort((a, b) => a.day.localeCompare(b.day)) })).filter(s => s.pts.length > 1);
-  if (!series.length) return "";
-  const all = series.flatMap(s => s.pts), dates = [...new Set(all.map(p => p.day))].sort();
-  const W = 960, H = 220, L = 64, R = 12, T = 10, B = 24;
-  const ys = all.map(p => +p.cum_pnl).concat(0), lo = Math.min(...ys), hi = Math.max(...ys), span = hi - lo || 1;
-  const x = d => L + (dates.length < 2 ? 0 : dates.indexOf(d) / (dates.length - 1) * (W - L - R));
+// ---- cumulative result from closed positions: US dollars, or return on capital at risk ----
+const COLORS = ["var(--s1)", "var(--s3)", "var(--s4)", "var(--s2)"];
+function chart(lanes, trades, mode) {
+  const series = lanes.map((l, i) => {
+    const c = trades.filter(r => r.lane === l.lane && num(r.pnl) != null && r.closed).sort((a, b) => a.closed.localeCompare(b.closed));
+    const pts = []; let p = 0, k = 0, pr = 0;
+    for (const r of c) {
+      p += +r.pnl; if (num(r.risk)) { k += +r.risk; pr += +r.pnl; }
+      const y = mode === "pct" ? (k ? pr / k * 100 : null) : p;
+      if (y == null) continue;
+      if (pts.length && pts.at(-1).d === r.closed) pts.at(-1).y = y; else pts.push({ d: r.closed, y });
+    }
+    return { l, pts, color: COLORS[i % COLORS.length] };
+  }).filter(s => s.pts.length);
+  if (!series.length) return `<p class="empty">No closed positions yet.</p>`;
+  const all = series.flatMap(s => s.pts), t = d => Date.parse(d + "T00:00:00Z");
+  const t0 = Math.min(...all.map(p => t(p.d))), t1 = Math.max(...all.map(p => t(p.d)));
+  const W = 1080, H = 260, L = 76, R = 12, T = 14, B = 30;
+  const ys = all.map(p => p.y).concat(0), lo = Math.min(...ys), hi = Math.max(...ys), span = (hi - lo) || 1;
+  const x = d => L + (t1 === t0 ? (W - L - R) / 2 : (t(d) - t0) / (t1 - t0) * (W - L - R));
   const y = v => T + (hi - v) / span * (H - T - B);
-  const colors = ["var(--ocs)", "#0f9d8a", "#c79a00", "#d6457a"];
-  const ticks = [lo, (lo + hi) / 2, hi];
-  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative P&L by lane">`;
-  s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--axis)" stroke-width="1"/>`;
-  ticks.forEach(v => s += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${amt(v, series[0].l).replace(/<[^>]+>/g, "")}</text>`);
-  [dates[0], dates.at(-1)].forEach((d, i) => s += `<text x="${x(d)}" y="${H - 6}" text-anchor="${i ? "end" : "start"}">${d}</text>`);
-  series.forEach((sr, i) => {
-    const c = colors[i % colors.length];
-    s += `<polyline fill="none" stroke="${c}" stroke-width="2" points="${sr.pts.map(p => `${x(p.day)},${y(+p.cum_pnl)}`).join(" ")}"/>`;
-    sr.pts.forEach(p => s += `<circle cx="${x(p.day)}" cy="${y(+p.cum_pnl)}" r="6" fill="transparent" data-tip="<b>${esc(sr.l.name)}, ${esc(p.day)}</b><br>Day ${amt(p.pnl, sr.l).replace(/<[^>]+>/g, "")} · total ${amt(p.cum_pnl, sr.l).replace(/<[^>]+>/g, "")}"/>`);
-  });
+  const lab = v => mode === "pct" ? pct(v) : usd(v);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative result by strategy">`;
+  [lo, (lo + hi) / 2, hi].forEach(v => s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.06)" stroke-dasharray="2 4"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${lab(v)}</text>`);
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.18)"/>`;
+  const iso = ms => new Date(ms).toISOString().slice(0, 10);
+  s += `<text x="${L}" y="${H - 8}">${dshort(iso(t0))}</text><text x="${W - R}" y="${H - 8}" text-anchor="end">${dshort(iso(t1))}</text>`;
+  for (const sr of series) {
+    let path = "";
+    sr.pts.forEach((p, i) => { path += i ? ` H${x(p.d)} V${y(p.y)}` : `M${x(p.d)},${y(p.y)}`; });
+    s += `<path d="${path}" fill="none" stroke="${sr.color}" stroke-width="1.6"/>`;
+    sr.pts.forEach(p => s += `<rect x="${x(p.d) - 2.5}" y="${y(p.y) - 2.5}" width="5" height="5" fill="${sr.color}"/><circle cx="${x(p.d)}" cy="${y(p.y)}" r="10" fill="transparent" data-tip="<b>${esc(sr.l.name)} · ${dshort(p.d)}</b><br><span class='m'>${mode === "pct" ? "Return on capital at risk" : "Total P&amp;L"}</span> ${lab(p.y)}"/>`);
+  }
   s += `</svg>`;
-  const legend = `<div class="legend">${series.map((sr, i) => `<span><span class="dot" style="background:${colors[i % colors.length]}"></span>${esc(sr.l.name)}</span>`).join("")}</div>`;
-  return legend + s;
+  return `<div class="legend">${series.map(sr => `<span><span class="sw" style="background:${sr.color}"></span>${esc(sr.l.name)}</span>`).join("")}</div>${s}`;
 }
 
-// session grid: one row per lane, one square per day
-const STATUS_COLOR = { traded: "var(--ocs)", no_trade: "var(--mid)", missed: "transparent", settlement: "var(--mid)" };
-function sessionGrid(lanes, days) {
+// ---- daily activity ----
+function activity(lanes, days, trades) {
   const ds = days.filter(r => lanes.some(l => l.lane === r.lane));
-  const dates = [...new Set(ds.map(r => r.day))].sort().slice(-60);
+  const dates = [...new Set(ds.map(r => r.day))].sort().slice(-45);
   if (!dates.length) return "";
   const by = Object.fromEntries(ds.map(r => [r.lane + "|" + r.day, r]));
-  let h = `<div class="grid" style="grid-template-columns:110px repeat(${dates.length}, minmax(14px,1fr))">`;
+  const maxAbs = Math.max(1, ...ds.map(r => Math.abs(num(r.pnl) || 0)));
+  let h = `<div class="grid" style="grid-template-columns:96px repeat(${dates.length}, minmax(14px,1fr))">`;
   for (const l of lanes) {
     h += `<div class="lab">${esc(l.name)}</div>`;
     for (const d of dates) {
       const r = by[l.lane + "|" + d];
-      if (!r) { h += `<div class="cell" data-tip="<b>${esc(l.name)}, ${d}</b><br>no session scheduled"></div>`; continue; }
-      const st = r.status, bg = STATUS_COLOR[st] || "var(--mid)";
-      const pn = num(r.pnl), shade = pn ? (pn > 0 ? "var(--up)" : "var(--down)") : bg;
-      h += `<div class="cell" style="background:${shade};${st === "missed" ? "border:1px dashed var(--axis)" : ""}" data-tip="<b>${esc(l.name)}, ${d}</b><br>${esc(st.replace("_", " "))}${pn != null ? `<br>Day P&amp;L ${amt(pn, l).replace(/<[^>]+>/g, "")}` : ""}${r.note ? `<br>${esc(r.note)}` : ""}"></div>`;
+      if (!r) { h += `<div class="cell none"></div>`; continue; }
+      const pn = num(r.pnl) || 0;
+      const opened = trades.filter(t => t.lane === l.lane && t.opened === d && num(t.entry) != null);
+      const closedT = trades.filter(t => t.lane === l.lane && t.closed === d && num(t.pnl) != null);
+      let c = "cell", style = "";
+      if (r.status === "missed") c += " missed"; else if (r.status === "no_fill") c += " nofill";
+      if (pn) { const a = 35 + Math.round(55 * Math.min(1, Math.abs(pn) / maxAbs)); style = `background:color-mix(in srgb, ${pn > 0 ? "var(--up)" : "var(--down)"} ${a}%, transparent)`; }
+      if (opened.length) c += " open";
+      const word = opened.length ? "opened positions" : closedT.length || pn ? "positions closed" : (STATUS_WORD[r.status] || r.status);
+      let t = `<b>${esc(l.name)} · ${dshort(d)}</b><br><span class='m'>${esc(word)}</span>`;
+      if (opened.length) t += `<br>Opened ${opened.map(o => esc(o.symbol)).join(", ")}`;
+      if (closedT.length) t += `<br>Closed ${closedT.map(o => `${esc(o.symbol)} ${usd(o.pnl)}`).join(", ")}`;
+      if (pn) t += `<br>P&amp;L booked ${usd(pn)}`;
+      if (r.note && r.status !== "traded") t += `<br><span class='m'>${esc(r.note)}</span>`;
+      h += `<div class="${c}" style="${style}" data-tip="${t}"></div>`;
     }
   }
-  h += `<div></div>` + dates.map((d, i) => `<div class="day">${i % Math.ceil(dates.length / 12) ? "" : d.slice(8) + "/" + d.slice(5, 7)}</div>`).join("") + `</div>`;
-  return `<h3>Sessions, last ${dates.length} days</h3>
-    <div class="legend"><span><span class="dot" style="background:var(--up)"></span>day up</span><span><span class="dot" style="background:var(--down)"></span>day down</span><span><span class="dot" style="background:var(--ocs)"></span>traded, P&amp;L not in yet</span><span><span class="dot" style="background:var(--mid)"></span>no trade, flat</span><span><span class="dot" style="border:1px dashed var(--axis)"></span>missed</span></div>${h}`;
+  const step = Math.ceil(dates.length / 8);
+  h += `<div></div>` + dates.map((d, i) => `<div class="day">${i % step ? "" : dshort(d)}</div>`).join("") + `</div>`;
+  return `<h3><span>Daily activity · last ${dates.length} days</span></h3>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--up)"></span>P&amp;L booked, up</span>
+      <span><span class="sw" style="background:var(--down)"></span>P&amp;L booked, down</span>
+      <span><span class="sw" style="background:var(--fill-2);box-shadow:inset 0 0 0 2px var(--fill-2),inset 0 0 0 5px var(--fg)"></span>Position opened</span>
+      <span><span class="sw" style="background:var(--fill-2)"></span>No trade</span>
+      <span><span class="sw" style="background:repeating-linear-gradient(45deg, var(--fill-2) 0 3px, var(--deco) 3px 4px)"></span>Signal, not filled</span>
+      <span><span class="sw" style="border:1px dashed var(--deco)"></span>Missed</span>
+    </div>${h}
+    <p class="note-line">P&amp;L is booked on the day a position closes. The day it opens shows only the square marker.</p>`;
 }
 
+const MODE = {};
 function market(el, key, lanes, days, trades) {
   const ls = lanes.filter(l => l.market === key);
-  if (!ls.length) { el.innerHTML = `<p class="empty">No lanes published yet.</p>`; return; }
-  const units = [...new Set(ls.map(l => l.unit))];
-  el.innerHTML = `<div class="cards">${ls.map(l => laneCard(l, days, trades)).join("")}</div>` +
-    units.map(u => { const g = ls.filter(l => l.unit === u); const c = chart(g, days); return c ? `<h3>Cumulative P&amp;L, ${unitLabel(g[0])}</h3>${c}` : ""; }).join("") +
-    sessionGrid(ls, days);
+  if (!ls.length) { el.innerHTML = `<p class="empty">No strategies published yet.</p>`; return; }
+  MODE[key] = MODE[key] || "usd";
+  const st = ls.map(l => stats(l, trades, days));
+  const closed = st.reduce((s, x) => s + x.closed.length, 0), pnl = st.reduce((s, x) => s + x.pnl, 0);
+  const risk = st.reduce((s, x) => s + x.atRisk, 0), pnlR = st.reduce((s, x) => s + x.pnlR, 0);
+  const wins = st.reduce((s, x) => s + x.wins, 0);
+  el.innerHTML = `
+    <div class="strip">
+      <div class="stat"><div class="val">${closed ? usdc(pnl) : "–"}</div><div class="lbl">P&amp;L on closed positions, before fees</div></div>
+      <div class="stat"><div class="val">${pctc(risk ? pnlR / risk * 100 : null)}</div><div class="lbl">${risk ? `Return on $${fx(risk)} of capital at risk` : "Return on capital at risk"}</div></div>
+      <div class="stat"><div class="val">${closed}</div><div class="lbl">Closed positions${closed ? `, ${wins} profitable` : ""}</div></div>
+    </div>
+    <div class="cards">${ls.map((l, i) => card(l, st[i])).join("")}</div>
+    <h3><span>Cumulative result</span><span class="seg"><button data-m="usd">US dollars</button><button data-m="pct">Return on capital</button></span></h3>
+    <div class="chart-box"></div>
+    ${activity(ls, days, trades)}`;
+  const draw = () => {
+    el.querySelector(".chart-box").innerHTML = chart(ls, trades, MODE[key]);
+    el.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.m === MODE[key]));
+  };
+  el.querySelectorAll(".seg button").forEach(b => b.onclick = () => { MODE[key] = b.dataset.m; draw(); });
+  draw();
 }
 
 let SHOW_ALL = false;
 function tradesTable(lanes, trades) {
   const L = Object.fromEntries(lanes.map(l => [l.lane, l]));
-  const lane = $("f-lane").value, money = $("f-money").value;
-  const rows = trades.filter(r => (!lane || r.lane === lane) && (!money || L[r.lane]?.money === money))
-    .sort((a, b) => (b.opened || "").localeCompare(a.opened || "") || a.lane.localeCompare(b.lane));
-  $("t-count").textContent = `${rows.length} trade(s)`;
-  const LIMIT = 25, shown = SHOW_ALL ? rows : rows.slice(0, LIMIT);
-  $("t-more-wrap").style.display = rows.length > LIMIT && !SHOW_ALL ? "" : "none";
-  $("t-more").textContent = `Show all ${rows.length} trades`;
+  const lane = $("f-lane").value, money = $("f-money").value, unf = $("f-unfilled").checked;
+  const rows = trades.filter(r => L[r.lane] && (!lane || r.lane === lane) && (!money || L[r.lane].money === money) && (unf || num(r.entry) != null))
+    .sort((a, b) => (b.opened || "").localeCompare(a.opened || "") || a.lane.localeCompare(b.lane) || (a.symbol || "").localeCompare(b.symbol || ""));
+  const LIMIT = 20, shown = SHOW_ALL ? rows : rows.slice(0, LIMIT);
+  $("t-count").textContent = `${rows.length} position${rows.length === 1 ? "" : "s"}`;
+  $("t-more").style.display = rows.length > LIMIT && !SHOW_ALL ? "" : "none";
+  $("t-more").textContent = `Show all ${rows.length} →`;
   $("t-more").onclick = () => { SHOW_ALL = true; tradesTable(lanes, trades); };
-  $("t-rows").innerHTML = shown.map(r => { const l = L[r.lane] || {}; return `<tr>
-    <td class="l">${esc(r.opened)}</td><td class="l">${esc(r.closed) || "–"}</td>
-    <td class="l">${esc(l.name || r.lane)} ${badge(l.money)}</td><td class="l">${esc(r.symbol)}</td><td class="l">${esc(r.structure)}</td>
-    <td>${esc(r.qty) || "–"}</td><td>${fmt(r.entry)}</td><td>${fmt(r.exit)}</td><td>${amt(r.pnl, l)}</td><td>${fmt(r.fees)}</td>
-    <td class="l">${esc(r.status)}${r.note ? ` <span class="muted">· ${esc(r.note)}</span>` : ""}</td></tr>`; }).join("")
-    || `<tr><td colspan="11" class="muted">No trades yet.</td></tr>`;
+  $("t-rows").innerHTML = shown.map(r => {
+    const l = L[r.lane], qty = +r.qty > 1 ? ` ×${r.qty}` : "";
+    const tipT = `<b>${esc(r.position)}${qty}</b><br><span class='m'>Entry</span> ${num(r.entry) == null ? "not filled" : "$" + fx(r.entry, 2)}${num(r.exit) != null ? ` · <span class='m'>exit</span> $${fx(r.exit, 2)}` : ""}${num(r.fees) ? `<br><span class='m'>Fees</span> $${fx(r.fees, 2)}` : ""}${r.note ? `<br><span class='m'>${esc(r.note)}</span>` : ""}`;
+    const closed = r.closed ? `${dshort(r.closed)}<span class="sub">${esc(r.status)}</span>` : `<span class="muted">${esc(r.status || "open")}</span>`;
+    return `<tr>
+      <td class="l">${dshort(r.opened)}</td>
+      <td class="l">${esc(l.name)}<span class="sub">${esc(MONEY[l.money])}</span></td>
+      <td class="l pos-cell" data-tip="${tipT}">${esc(r.position)}${qty}</td>
+      <td>${num(r.risk) ? "$" + fx(r.risk) : "–"}</td>
+      <td>${usdc(r.pnl, 2)}</td><td>${pctc(r.return_pct)}</td>
+      <td class="l">${closed}</td></tr>`;
+  }).join("") || `<tr><td colspan="7" class="l muted">No positions yet.</td></tr>`;
 }
 
 Promise.all([load("data/lanes.csv"), load("data/daily.csv"), load("data/trades.csv"), load("data/notes.csv"),
              getText("data/updated.txt").catch(() => "")]).then(([lanes, days, trades, notes, updated]) => {
-  if (updated.trim()) $("updated").textContent = `Last updated ${updated.trim()}.`;
+  if (updated.trim()) $("updated").textContent = `updated ${updated.trim()}`;
+  const ids = new Set(lanes.map(l => l.lane));
+  days = days.filter(r => ids.has(r.lane)); trades = trades.filter(r => ids.has(r.lane));
   market($("eq-body"), "us_equities", lanes, days, trades);
   market($("cr-body"), "crypto", lanes, days, trades);
-  lanes.forEach(l => $("f-lane").add(new Option(l.name || l.lane, l.lane)));
-  $("f-lane").onchange = $("f-money").onchange = () => tradesTable(lanes, trades);
+  lanes.forEach(l => $("f-lane").add(new Option(l.name, l.lane)));
+  $("f-lane").onchange = $("f-money").onchange = $("f-unfilled").onchange = () => { SHOW_ALL = false; tradesTable(lanes, trades); };
   tradesTable(lanes, trades);
-  $("lanes").innerHTML = lanes.map(l => `<tr><td class="l">${esc(l.name)}</td><td class="l">${l.market === "crypto" ? "Crypto" : "US equities"}</td><td class="l">${badge(l.money)}</td>
-    <td class="l">${esc(l.venue)}</td><td class="l">${esc(l.started)}</td><td class="l">${esc(l.state)}</td><td class="l wrapok">${esc(l.description)}</td></tr>`).join("")
-    || `<tr><td colspan="7" class="muted">No lanes published yet.</td></tr>`;
-  $("notes").innerHTML = notes.sort((a, b) => b.date.localeCompare(a.date)).map(n => `<div class="note"><b>${esc(n.date)}${n.lane ? `, ${esc(n.lane)}` : ""}.</b> ${esc(n.note)}</div>`).join("")
-    || `<p class="muted">No notes.</p>`;
+  $("lanes").innerHTML = lanes.map(l => `<tr><td class="l">${esc(l.name)}</td><td class="l">${l.market === "crypto" ? "Crypto" : "US equities"}</td><td class="l">${tag(l.money)}</td>
+    <td class="l">${esc(l.venue)}</td><td class="l">${dshort(l.started)}</td><td class="desc">${esc(l.description)}</td></tr>`).join("");
+  const names = new Set(lanes.map(l => l.name));
+  $("notes").innerHTML = notes.filter(n => !n.lane || names.has(n.lane)).sort((a, b) => b.date.localeCompare(a.date))
+    .map(n => `<div class="row"><span class="d">${dshort(n.date)}${n.lane ? ` · ${esc(n.lane)}` : ""}</span><span class="t">${esc(n.note)}</span></div>`).join("") || `<p class="empty">No notes.</p>`;
+  document.querySelectorAll(".rise").forEach((e, i) => e.style.animationDelay = `${(i % 4) * 80}ms`);
 });
 </script>
 </body>
