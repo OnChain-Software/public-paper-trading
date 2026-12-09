@@ -35,12 +35,18 @@
   .small { font-size:13px; }
 
   /* header */
-  .bar { display:flex; justify-content:space-between; align-items:center; padding:28px 0; border-bottom:1px solid var(--border); }
+  .bar { position:sticky; top:0; z-index:4; display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); background:rgba(6,7,10,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
   .logo { display:flex; align-items:center; gap:12px; font-family:var(--font-mono); font-size:12px; letter-spacing:2.5px; text-transform:uppercase; }
   .logo svg { height:22px; width:auto; }
-  .bar nav { display:flex; gap:28px; font-family:var(--font-mono); font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); }
-  .bar nav a:hover { color:var(--fg); }
-  @media (max-width:720px) { .bar nav { display:none; } }
+  .bar nav { display:flex; font:500 12px var(--font-mono); letter-spacing:1.5px; text-transform:uppercase; border:1px solid var(--border-strong); }
+  .bar nav a { color:var(--fg); padding:11px 16px; border-left:1px solid var(--border-strong); transition:background .2s, color .2s; }
+  .bar nav a:first-child { border-left:0; }
+  .bar nav a:hover { background:rgba(255,255,255,.08); }
+  .bar nav a.on { background:var(--fg); color:var(--bg); }
+  .bar nav a.ext { color:var(--muted); }
+  .bar nav a.ext::after { content:" →"; }
+  @media (max-width:720px) { .bar { flex-wrap:wrap; gap:14px; } .bar nav { width:100%; overflow-x:auto; } .bar nav a { padding:10px 12px; white-space:nowrap; } }
+  section { scroll-margin-top:84px; }
   .hero { padding:88px 0 24px; }
   .eyebrow { color:var(--muted); font:11px var(--font-mono); letter-spacing:2px; margin-bottom:24px; display:flex; justify-content:space-between; gap:12px; }
   .eyebrow .aside { color:var(--muted-2); letter-spacing:1.5px; }
@@ -145,7 +151,7 @@
     <a class="logo" href="https://ocsresearch.au" aria-label="OCS Research">
       <svg viewBox="40 16 34 68" aria-hidden="true"><path fill="#fff" d="M66 24H48v52h18z"/></svg>OCS Research
     </a>
-    <nav><a href="#equities">US equities</a><a href="#crypto">Crypto</a><a href="#trades">Trades</a><a href="#method">Method</a><a href="https://github.com/OnChain-Software/public-paper-trading">Data</a></nav>
+    <nav><a href="#equities">US equities</a><a href="#crypto">Crypto</a><a href="#trades">Trades</a><a href="#method">Method</a><a class="ext" href="https://github.com/OnChain-Software/public-paper-trading">Data</a></nav>
   </div>
 
   <div class="hero">
@@ -244,6 +250,15 @@ const getText = url => fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) 
 const load = url => getText(url).then(parse).catch(() => []);
 
 const tip = $("tip");
+// highlight the menu tab for the section in view
+const navLinks = [...document.querySelectorAll('.bar nav a[href^="#"]')];
+const spy = () => {
+  let cur = null;
+  for (const a of navLinks) { const s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < innerHeight * 0.35) cur = a; }
+  navLinks.forEach(a => a.classList.toggle("on", a === cur));
+};
+addEventListener("scroll", spy, { passive: true }); addEventListener("resize", spy);
+
 // in-page links scroll smoothly without adding #section to the address
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="#"]');
