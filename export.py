@@ -253,9 +253,11 @@ def lane_pe1():
         elif not filled_open:
             status = "not filled"
         close_day = settled.get("session") or close_final.get("session") or ""
+        if pnl is None and filled_open and settled.get("reason") == "flat":
+            status = "closed, P&L not recorded"  # flat at settlement but the log lacks a close price
         trades.append({
             "lane": "pe1", "trade_id": os.path.basename(f)[:-6], "opened": sess,
-            "closed": close_day if pnl is not None else "", "symbol": meta.get("underlying", ""),
+            "closed": close_day if pnl is not None or status.startswith("closed") else "", "symbol": meta.get("underlying", ""),
             "position": f"Long {meta.get('underlying', '')} straddle, share-hedged" + (" (probe)" if meta.get("probe") else ""),
             "qty": int(units), "entry": entry if filled_open else None, "exit": exit_ if filled_close else None,
             "risk": entry * 100 * units if filled_open and entry else None,

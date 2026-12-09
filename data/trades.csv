@@ -26,5 +26,5 @@ idx-v1,2026-11-23/2026-11-27/h3 AAPL,2026-11-23,2026-11-25,AAPL,Long AAPL stradd
 idx-v1,2026-11-23/2026-11-27/h3 NKE,2026-11-23,2026-12-01,NKE,Long NKE straddle,1,1.14,,114.0,51.74,45.386,,"expired, shares sold",model P&L +130
 idx-v1,2026-11-23/2026-11-27/h3 SPY,2026-11-23,2026-11-27,SPY,Short SPY iron fly (hedge),1,14.69,,9631.0,1241.0,12.8855,,settled at expiry,"model P&L +1,034"
 pe1,pe1-probe-20261201-aapl,2026-12-01,,AAPL,"Long AAPL straddle, share-hedged (probe)",1,,,,,,,not filled,
-pe1,pe1-probe-20261202-aapl,2026-12-02,,AAPL,"Long AAPL straddle, share-hedged (probe)",1,5.82,,582.0,,,,flat,
+pe1,pe1-probe-20261202-aapl,2026-12-02,2026-12-02,AAPL,"Long AAPL straddle, share-hedged (probe)",1,5.82,,582.0,,,,"closed, P&L not recorded",
 pe1,pe1-probe-20261204-aapl,2026-12-04,2026-12-04,AAPL,"Long AAPL straddle, share-hedged (probe)",1,9.25,9.0,925.0,-24.56,-2.6551,,closed,approximate: from limit prices
