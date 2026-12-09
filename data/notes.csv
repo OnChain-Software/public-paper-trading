@@ -2,5 +2,5 @@ date,lane,note
 2026-12-09,IDX V1,"The IDX paper mandate expired at 00:00 UTC on 9 Dec 2026. The lane takes no new entries until it is renewed."
 2026-12-09,PE-1,"PE-1's trade log records order limit prices, not broker fills, so its P&L is approximate until fills are exported."
 2026-12-09,RFW30,"Daily P&L is the sub-account's realised P&L (options, perp hedge and fees) from read-only snapshots that start on 2 Sep 2026. 17 Aug to 1 Sep is not covered. Per-trade figures cover only option legs held to expiry."
-2026-12-09,VT-1,"Daily return of the inverse-volatility book, equal weight across BTC and ETH, summed over the day's hours. Cumulative figures are simple sums, not compounded."
+2026-12-09,VT-1,"Daily return of the inverse-volatility book, equal weight across BTC and ETH, summed over the day's hours. Cumulative figures are simple sums, not compounded. Funding is deducted; trading fees (about 5.5 bp per change in size) are not."
 2026-12-09,IDX V1,"IDX P&L is before fees. Per-session fees are in the daily file."

@@ -12,7 +12,7 @@
      "description": "Daily 1-day option trade on SOL, XRP and DOGE, taken only when the model's x24 ratio is 0.9 or lower, hedged, sized to a $150 ticket. Days the rule passes on are logged as no trade."},
     {"lane": "vt1", "name": "VT-1", "market": "crypto", "money": "simulated", "venue": "Simulated on perp exchange prices",
      "started": "", "state": "active", "unit": "pct",
-     "description": "Long BTC and ETH perpetual book, resized every hour by the model's volatility forecast. No orders are placed. Daily return of the equal-weight book, after funding."},
+     "description": "Long BTC and ETH perpetual book, resized every hour by the model's volatility forecast. No orders are placed. Daily return of the equal-weight book, after funding and before trading fees."},
     {"lane": "hsl1", "name": "HSL1", "market": "crypto", "money": "real", "venue": "Bybit options + Lighter perps",
      "started": "2026-11-27", "state": "active", "unit": "USD",
      "description": "Buys 1-day BTC and ETH straddles on Bybit when the model's x24 ratio clears 1.2, hedged with Lighter perps. Real money."},
