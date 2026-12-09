@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCS Trading Record</title>
+<meta name="description" content="Every OnChain Software trading lane, paper, simulated and real money, across US equities and crypto. Every session is published, including days with losses and days with no trade.">
+<style>
+  :root { --bg:#f9f9f9; --surface:#ffffff; --fg:#191919; --muted:#666666; --line:#e7e7e7; --axis:#c2c2c2;
+          --ocs:#257de0; --ocs-soft:#9dc8f7; --mid:#efefef; --up:#006c10; --down:#c0331f;
+          --paper:#257de0; --sim:#7a5bd1; --real:#e76624; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0b0b; --surface:#191919; --fg:#efefef; --muted:#9c9c9c; --line:#303030; --axis:#474747;
+          --ocs:#338ced; --ocs-soft:#1757ac; --mid:#383838; --up:#53c556; --down:#f0705c;
+          --paper:#338ced; --sim:#9a80e6; --real:#e76624; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:28px 16px 64px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:0 0 2px; }
+  h3 { font-size:15px; margin:18px 0 6px; }
+  p { margin:6px 0; }
+  .muted { color:var(--muted); }
+  .lede { max-width:720px; }
+  nav { display:flex; gap:16px; flex-wrap:wrap; margin:14px 0 4px; font-size:14px; }
+  section { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 18px 20px; margin-top:20px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:14px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .card .k { color:var(--muted); font-size:13px; display:flex; justify-content:space-between; gap:8px; align-items:center; }
+  .card .v { font-size:22px; font-weight:600; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .card .s { color:var(--muted); font-size:13px; }
+  .card .t { font-weight:600; color:var(--fg); }
+  .badge { display:inline-block; font-size:11px; font-weight:600; padding:1px 7px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; }
+  .b-paper { color:var(--paper); } .b-simulated { color:var(--sim); } .b-real { color:var(--real); }
+  .pos { color:var(--up); } .neg { color:var(--down); }
+  .controls { display:flex; gap:8px; align-items:center; margin:12px 0 8px; flex-wrap:wrap; }
+  select { font:inherit; padding:4px 8px; background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:6px; }
+  .wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:14px; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  th { background:var(--bg); font-weight:600; }
+  th.l, td.l { text-align:left; }
+  td.wrapok { white-space:normal; min-width:280px; }
+  #lanes td:nth-child(4) { white-space:normal; min-width:130px; }
+  tr:last-child td { border-bottom:none; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:8px 0; }
+  .grid { display:grid; gap:2px; margin-top:8px; overflow-x:auto; }
+  .grid .lab { font-size:12px; color:var(--muted); padding-right:8px; display:flex; align-items:center; white-space:nowrap; }
+  .grid .day { font-size:11px; color:var(--muted); text-align:center; }
+  .cell { height:22px; min-width:14px; border-radius:4px; }
+  .cell:hover { outline:2px solid var(--fg); outline-offset:1px; }
+  .chart { width:100%; height:auto; display:block; margin-top:6px; }
+  .chart text { fill:var(--muted); font-size:11px; font-family:inherit; }
+  #tip { position:fixed; pointer-events:none; background:var(--fg); color:var(--bg); font-size:12px; padding:6px 8px; border-radius:6px; max-width:280px; display:none; z-index:5; }
+  details { margin-top:12px; }
+  summary { cursor:pointer; font-weight:600; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+  a { color:inherit; }
+  ul { padding-left:20px; margin:6px 0; }
+  .note { border-left:3px solid var(--axis); padding:2px 0 2px 10px; margin:10px 0; font-size:14px; }
+  .empty { color:var(--muted); font-size:14px; padding:6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OCS Trading Record</h1>
+  <p class="muted lede">Every trading lane OnChain Software runs across US equities and crypto, in one public record. Each lane is labelled <span class="badge b-paper">Paper</span> (real broker, paper account), <span class="badge b-simulated">Simulated</span> (our own fills against market prices) or <span class="badge b-real">Real money</span>. Every session is published, including losing days and days with no trade.</p>
+  <p class="muted" id="updated" style="font-size:13px"></p>
+  <nav><a href="#equities">US equities</a><a href="#crypto">Crypto</a><a href="#trades">Every trade</a><a href="#method">How it works</a><a href="https://github.com/OnChain-Software/public-paper-trading">Data and code</a></nav>
+
+  <section id="equities">
+    <h2>US equities</h2>
+    <p class="muted">Options and share books on US-listed names. Profit and loss in US dollars.</p>
+    <div id="eq-body"><p class="muted">Loading…</p></div>
+  </section>
+
+  <section id="crypto">
+    <h2>Crypto</h2>
+    <p class="muted">Options and perpetual futures on crypto. Each lane states its own unit.</p>
+    <div id="cr-body"><p class="muted">Loading…</p></div>
+  </section>
+
+  <section id="trades">
+    <h2>Every trade</h2>
+    <div class="controls">
+      <label for="f-lane">Lane</label><select id="f-lane"><option value="">All lanes</option></select>
+      <label for="f-money">Type</label><select id="f-money"><option value="">All types</option><option value="paper">Paper</option><option value="simulated">Simulated</option><option value="real">Real money</option></select>
+      <span class="muted" id="t-count"></span>
+    </div>
+    <div class="wrap">
+      <table>
+        <thead><tr>
+          <th class="l">Opened</th><th class="l">Closed</th><th class="l">Lane</th><th class="l">Symbol</th><th class="l">Structure</th>
+          <th>Qty</th><th>Entry</th><th>Exit</th><th>P&amp;L</th><th>Fees</th><th class="l">Status</th>
+        </tr></thead>
+        <tbody id="t-rows"></tbody>
+      </table>
+    </div>
+    <p id="t-more-wrap" style="display:none;margin-top:8px"><button id="t-more" style="font:inherit;font-size:13px;padding:4px 10px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;cursor:pointer">Show all trades</button></p>
+    <p class="muted" style="font-size:13px">P&amp;L is in each lane's own unit (see the lane cards) and, unless marked, before fees. Open trades show no P&amp;L until they close.</p>
+  </section>
+
+  <section id="method">
+    <h2>How it works</h2>
+    <ul>
+      <li><b>Paper:</b> orders go to a real broker's paper-trading account and are filled by that broker's simulator at live market prices. No money is at risk.</li>
+      <li><b>Simulated:</b> our own ledger fills each decision at recorded market prices, with stated costs. No orders are sent.</li>
+      <li><b>Real money:</b> live orders at a real venue. Figures are the venue's own fills.</li>
+      <li><b>Sessions:</b> each lane checks its signal on a fixed schedule. A session with no signal strong enough is published as <i>no trade</i>. Sessions the lane did not run are shown as <i>missed</i>.</li>
+      <li><b>Updates:</b> a script on our trading machine exports these files once a day after the US close and commits them here. The <a href="https://github.com/OnChain-Software/public-paper-trading/commits/main">commit history</a> is the record: published rows are never edited, and corrections get a dated note.</li>
+    </ul>
+    <h3>Lanes</h3>
+    <div class="wrap"><table>
+      <thead><tr><th class="l">Lane</th><th class="l">Market</th><th class="l">Type</th><th class="l">Venue</th><th class="l">Since</th><th class="l">State</th><th class="l">What it does</th></tr></thead>
+      <tbody id="lanes"></tbody>
+    </table></div>
+    <h3>Notes</h3>
+    <div id="notes"></div>
+    <p class="muted" style="margin-top:14px">Nothing here is financial advice. Past results, paper or real, do not predict future ones.</p>
+  </section>
+</main>
+<div id="tip"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const num = v => v === "" || v == null || isNaN(v) ? null : +v;
+const fmt = (v, d = 2) => num(v) == null ? "–" : (+v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const MONEY = { paper: "Paper", simulated: "Simulated", real: "Real money" };
+const badge = m => `<span class="badge b-${esc(m)}">${esc(MONEY[m] || m)}</span>`;
+
+// CSV parser that handles quoted fields (notes can contain commas).
+function parse(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  const [head, ...body] = rows.filter(r => r.length > 1 || r[0] !== "");
+  return body.map(r => Object.fromEntries(head.map((k, i) => [k, r[i] ?? ""])));
+}
+const getText = url => fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(url); return r.text(); });
+const load = url => getText(url).then(parse).catch(() => []);
+
+// unit-aware money formatting
+function amt(v, lane) {
+  const n = num(v); if (n == null) return "–";
+  const u = lane?.unit || "USD", cls = n > 0 ? "pos" : n < 0 ? "neg" : "";
+  let s;
+  if (u === "pct") s = `${n >= 0 ? "+" : ""}${fmt(n, 2)}%`;
+  else if (u === "USD" || u.startsWith("USD")) s = `${n < 0 ? "−" : n > 0 ? "+" : ""}$${fmt(Math.abs(n), 2)}`;
+  else s = `${n >= 0 ? "+" : ""}${fmt(n, 4)} ${esc(u)}`;
+  return `<span class="${cls}">${s}</span>`;
+}
+const unitLabel = l => l.unit === "pct" ? "per cent return" : l.unit === "USD" ? "US dollars" : esc(l.unit_label || l.unit);
+
+// tooltip
+const tip = $("tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.display = "none"; return; }
+  tip.innerHTML = t.dataset.tip; tip.style.display = "block";
+  const w = tip.offsetWidth, x = Math.min(e.clientX + 12, innerWidth - w - 8);
+  tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px";
+});
+
+function card(k, v, s) { return `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`; }
+
+function laneCard(l, days, trades) {
+  const d = days.filter(r => r.lane === l.lane).sort((a, b) => a.day.localeCompare(b.day));
+  const t = trades.filter(r => r.lane === l.lane);
+  const closed = t.filter(r => num(r.pnl) != null);
+  const pnl = d.length && num(d.at(-1).cum_pnl) != null ? +d.at(-1).cum_pnl : closed.reduce((s, r) => s + +r.pnl, 0);
+  const traded = d.filter(r => r.status === "traded").length, sessions = d.filter(r => r.status !== "missed").length;
+  const wins = closed.filter(r => +r.pnl > 0).length;
+  const last = d.at(-1);
+  return `<div class="card">
+    <div class="k"><span class="t">${esc(l.name || l.lane)}</span>${badge(l.money)}</div>
+    <div class="v">${amt(pnl, l)}</div>
+    <div class="s">Cumulative P&amp;L in ${unitLabel(l)} since ${esc(l.started || (d[0]?.day ?? "–"))}.</div>
+    <div class="s">${traded} of ${sessions} session(s) traded · ${closed.length} closed trade(s)${closed.length ? `, ${wins} profitable` : ""}.</div>
+    <div class="s">${last ? `Last session ${esc(last.day)}: ${esc(last.status.replace("_", " "))}.` : "No sessions yet."} ${l.state && l.state !== "active" ? `<b>${esc(l.state)}</b>.` : ""}</div>
+  </div>`;
+}
+
+// cumulative P&L line chart, one line per lane (same unit only)
+function chart(lanes, days) {
+  const series = lanes.map(l => ({ l, pts: days.filter(r => r.lane === l.lane && num(r.cum_pnl) != null).sort((a, b) => a.day.localeCompare(b.day)) })).filter(s => s.pts.length > 1);
+  if (!series.length) return "";
+  const all = series.flatMap(s => s.pts), dates = [...new Set(all.map(p => p.day))].sort();
+  const W = 960, H = 220, L = 64, R = 12, T = 10, B = 24;
+  const ys = all.map(p => +p.cum_pnl).concat(0), lo = Math.min(...ys), hi = Math.max(...ys), span = hi - lo || 1;
+  const x = d => L + (dates.length < 2 ? 0 : dates.indexOf(d) / (dates.length - 1) * (W - L - R));
+  const y = v => T + (hi - v) / span * (H - T - B);
+  const colors = ["var(--ocs)", "#0f9d8a", "#c79a00", "#d6457a"];
+  const ticks = [lo, (lo + hi) / 2, hi];
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative P&L by lane">`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--axis)" stroke-width="1"/>`;
+  ticks.forEach(v => s += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${amt(v, series[0].l).replace(/<[^>]+>/g, "")}</text>`);
+  [dates[0], dates.at(-1)].forEach((d, i) => s += `<text x="${x(d)}" y="${H - 6}" text-anchor="${i ? "end" : "start"}">${d}</text>`);
+  series.forEach((sr, i) => {
+    const c = colors[i % colors.length];
+    s += `<polyline fill="none" stroke="${c}" stroke-width="2" points="${sr.pts.map(p => `${x(p.day)},${y(+p.cum_pnl)}`).join(" ")}"/>`;
+    sr.pts.forEach(p => s += `<circle cx="${x(p.day)}" cy="${y(+p.cum_pnl)}" r="6" fill="transparent" data-tip="<b>${esc(sr.l.name)}, ${esc(p.day)}</b><br>Day ${amt(p.pnl, sr.l).replace(/<[^>]+>/g, "")} · total ${amt(p.cum_pnl, sr.l).replace(/<[^>]+>/g, "")}"/>`);
+  });
+  s += `</svg>`;
+  const legend = `<div class="legend">${series.map((sr, i) => `<span><span class="dot" style="background:${colors[i % colors.length]}"></span>${esc(sr.l.name)}</span>`).join("")}</div>`;
+  return legend + s;
+}
+
+// session grid: one row per lane, one square per day
+const STATUS_COLOR = { traded: "var(--ocs)", no_trade: "var(--mid)", missed: "transparent", settlement: "var(--mid)" };
+function sessionGrid(lanes, days) {
+  const ds = days.filter(r => lanes.some(l => l.lane === r.lane));
+  const dates = [...new Set(ds.map(r => r.day))].sort().slice(-60);
+  if (!dates.length) return "";
+  const by = Object.fromEntries(ds.map(r => [r.lane + "|" + r.day, r]));
+  let h = `<div class="grid" style="grid-template-columns:110px repeat(${dates.length}, minmax(14px,1fr))">`;
+  for (const l of lanes) {
+    h += `<div class="lab">${esc(l.name)}</div>`;
+    for (const d of dates) {
+      const r = by[l.lane + "|" + d];
+      if (!r) { h += `<div class="cell" data-tip="<b>${esc(l.name)}, ${d}</b><br>no session scheduled"></div>`; continue; }
+      const st = r.status, bg = STATUS_COLOR[st] || "var(--mid)";
+      const pn = num(r.pnl), shade = pn ? (pn > 0 ? "var(--up)" : "var(--down)") : bg;
+      h += `<div class="cell" style="background:${shade};${st === "missed" ? "border:1px dashed var(--axis)" : ""}" data-tip="<b>${esc(l.name)}, ${d}</b><br>${esc(st.replace("_", " "))}${pn != null ? `<br>Day P&amp;L ${amt(pn, l).replace(/<[^>]+>/g, "")}` : ""}${r.note ? `<br>${esc(r.note)}` : ""}"></div>`;
+    }
+  }
+  h += `<div></div>` + dates.map((d, i) => `<div class="day">${i % Math.ceil(dates.length / 12) ? "" : d.slice(8) + "/" + d.slice(5, 7)}</div>`).join("") + `</div>`;
+  return `<h3>Sessions, last ${dates.length} days</h3>
+    <div class="legend"><span><span class="dot" style="background:var(--up)"></span>day up</span><span><span class="dot" style="background:var(--down)"></span>day down</span><span><span class="dot" style="background:var(--ocs)"></span>traded, P&amp;L not in yet</span><span><span class="dot" style="background:var(--mid)"></span>no trade, flat</span><span><span class="dot" style="border:1px dashed var(--axis)"></span>missed</span></div>${h}`;
+}
+
+function market(el, key, lanes, days, trades) {
+  const ls = lanes.filter(l => l.market === key);
+  if (!ls.length) { el.innerHTML = `<p class="empty">No lanes published yet.</p>`; return; }
+  const units = [...new Set(ls.map(l => l.unit))];
+  el.innerHTML = `<div class="cards">${ls.map(l => laneCard(l, days, trades)).join("")}</div>` +
+    units.map(u => { const g = ls.filter(l => l.unit === u); const c = chart(g, days); return c ? `<h3>Cumulative P&amp;L, ${unitLabel(g[0])}</h3>${c}` : ""; }).join("") +
+    sessionGrid(ls, days);
+}
+
+let SHOW_ALL = false;
+function tradesTable(lanes, trades) {
+  const L = Object.fromEntries(lanes.map(l => [l.lane, l]));
+  const lane = $("f-lane").value, money = $("f-money").value;
+  const rows = trades.filter(r => (!lane || r.lane === lane) && (!money || L[r.lane]?.money === money))
+    .sort((a, b) => (b.opened || "").localeCompare(a.opened || "") || a.lane.localeCompare(b.lane));
+  $("t-count").textContent = `${rows.length} trade(s)`;
+  const LIMIT = 25, shown = SHOW_ALL ? rows : rows.slice(0, LIMIT);
+  $("t-more-wrap").style.display = rows.length > LIMIT && !SHOW_ALL ? "" : "none";
+  $("t-more").textContent = `Show all ${rows.length} trades`;
+  $("t-more").onclick = () => { SHOW_ALL = true; tradesTable(lanes, trades); };
+  $("t-rows").innerHTML = shown.map(r => { const l = L[r.lane] || {}; return `<tr>
+    <td class="l">${esc(r.opened)}</td><td class="l">${esc(r.closed) || "–"}</td>
+    <td class="l">${esc(l.name || r.lane)} ${badge(l.money)}</td><td class="l">${esc(r.symbol)}</td><td class="l">${esc(r.structure)}</td>
+    <td>${esc(r.qty) || "–"}</td><td>${fmt(r.entry)}</td><td>${fmt(r.exit)}</td><td>${amt(r.pnl, l)}</td><td>${fmt(r.fees)}</td>
+    <td class="l">${esc(r.status)}${r.note ? ` <span class="muted">· ${esc(r.note)}</span>` : ""}</td></tr>`; }).join("")
+    || `<tr><td colspan="11" class="muted">No trades yet.</td></tr>`;
+}
+
+Promise.all([load("data/lanes.csv"), load("data/daily.csv"), load("data/trades.csv"), load("data/notes.csv"),
+             getText("data/updated.txt").catch(() => "")]).then(([lanes, days, trades, notes, updated]) => {
+  if (updated.trim()) $("updated").textContent = `Last updated ${updated.trim()}.`;
+  market($("eq-body"), "us_equities", lanes, days, trades);
+  market($("cr-body"), "crypto", lanes, days, trades);
+  lanes.forEach(l => $("f-lane").add(new Option(l.name || l.lane, l.lane)));
+  $("f-lane").onchange = $("f-money").onchange = () => tradesTable(lanes, trades);
+  tradesTable(lanes, trades);
+  $("lanes").innerHTML = lanes.map(l => `<tr><td class="l">${esc(l.name)}</td><td class="l">${l.market === "crypto" ? "Crypto" : "US equities"}</td><td class="l">${badge(l.money)}</td>
+    <td class="l">${esc(l.venue)}</td><td class="l">${esc(l.started)}</td><td class="l">${esc(l.state)}</td><td class="l wrapok">${esc(l.description)}</td></tr>`).join("")
+    || `<tr><td colspan="7" class="muted">No lanes published yet.</td></tr>`;
+  $("notes").innerHTML = notes.sort((a, b) => b.date.localeCompare(a.date)).map(n => `<div class="note"><b>${esc(n.date)}${n.lane ? `, ${esc(n.lane)}` : ""}.</b> ${esc(n.note)}</div>`).join("")
+    || `<p class="muted">No notes.</p>`;
+});
+</script>
+</body>
+</html>
