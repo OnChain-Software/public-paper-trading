@@ -96,6 +96,7 @@
         <tbody id="t-rows"></tbody>
       </table>
     </div>
+    <p id="t-more-wrap" style="display:none;margin-top:8px"><button id="t-more" style="font:inherit;font-size:13px;padding:4px 10px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;cursor:pointer">Show all trades</button></p>
     <p class="muted" style="font-size:13px">P&amp;L is in each lane's own unit (see the lane cards) and, unless marked, before fees. Open trades show no P&amp;L until they close.</p>
   </section>
 
@@ -243,13 +244,18 @@ function market(el, key, lanes, days, trades) {
     sessionGrid(ls, days);
 }
 
+let SHOW_ALL = false;
 function tradesTable(lanes, trades) {
   const L = Object.fromEntries(lanes.map(l => [l.lane, l]));
   const lane = $("f-lane").value, money = $("f-money").value;
   const rows = trades.filter(r => (!lane || r.lane === lane) && (!money || L[r.lane]?.money === money))
     .sort((a, b) => (b.opened || "").localeCompare(a.opened || "") || a.lane.localeCompare(b.lane));
   $("t-count").textContent = `${rows.length} trade(s)`;
-  $("t-rows").innerHTML = rows.map(r => { const l = L[r.lane] || {}; return `<tr>
+  const LIMIT = 25, shown = SHOW_ALL ? rows : rows.slice(0, LIMIT);
+  $("t-more-wrap").style.display = rows.length > LIMIT && !SHOW_ALL ? "" : "none";
+  $("t-more").textContent = `Show all ${rows.length} trades`;
+  $("t-more").onclick = () => { SHOW_ALL = true; tradesTable(lanes, trades); };
+  $("t-rows").innerHTML = shown.map(r => { const l = L[r.lane] || {}; return `<tr>
     <td class="l">${esc(r.opened)}</td><td class="l">${esc(r.closed) || "–"}</td>
     <td class="l">${esc(l.name || r.lane)} ${badge(l.money)}</td><td class="l">${esc(r.symbol)}</td><td class="l">${esc(r.structure)}</td>
     <td>${esc(r.qty) || "–"}</td><td>${fmt(r.entry)}</td><td>${fmt(r.exit)}</td><td>${amt(r.pnl, l)}</td><td>${fmt(r.fees)}</td>
