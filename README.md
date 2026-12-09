@@ -38,7 +38,7 @@ P&L is in each lane's own unit (`unit` in `lanes.csv`): US dollars, US dollars p
 ```bash
 gh repo clone OnChain-Software/public-paper-trading
 # crontab (UTC), after the IDX pnl report at 21:35:
-#   45 21 * * *  /path/to/public-paper-trading/publish.sh >> ~/logs/public-paper-trading.log 2>&1
+#   45 21 * * *  nice -n 19 /path/to/public-paper-trading/publish.sh >> ~/logs/public-paper-trading.log 2>&1
 ```
 
 `export.py`:
