@@ -244,6 +244,15 @@ const getText = url => fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) 
 const load = url => getText(url).then(parse).catch(() => []);
 
 const tip = $("tip");
+// in-page links scroll smoothly without adding #section to the address
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const el = document.getElementById(a.getAttribute("href").slice(1));
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
 document.addEventListener("mousemove", e => {
   const t = e.target.closest("[data-tip]");
   if (!t) { tip.style.display = "none"; return; }
