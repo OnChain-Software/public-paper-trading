@@ -50,7 +50,7 @@ SRC = {
 
 LANE_COLS = ["lane", "name", "market", "money", "venue", "started", "state", "unit", "unit_label", "description"]
 DAILY_COLS = ["lane", "day", "status", "pnl", "cum_pnl", "fees", "note"]
-TRADE_COLS = ["lane", "trade_id", "group", "opened", "closed", "symbol", "position", "qty", "entry", "exit", "risk", "pnl", "return_pct", "fees", "status", "note"]
+TRADE_COLS = ["lane", "trade_id", "group", "opened", "closed", "expiry", "symbol", "position", "qty", "entry", "exit", "risk", "pnl", "return_pct", "fees", "status", "note"]
 
 # plain-English trade states
 STATUS_WORDS = {"closed": "closed", "settled": "settled at expiry", "expired unclosed": "expired, shares sold",
@@ -174,6 +174,7 @@ def lane_idx():
             # one IDX cell = its straddles plus the SPY fly that hedges them; returns are judged per cell
             "group": "" if probe else clean(structure.split()[0]),
             "opened": opened, "closed": closed, "symbol": symbol,
+            "expiry": r.get("expiry") or (structure.split("/")[1] if structure.count("/") >= 2 else ""),
             "position": position, "qty": int(lots),
             "entry": abs(entry) if entry is not None else None, "exit": abs(fnum(r.get("paper_exit"))) if fnum(r.get("paper_exit")) is not None else None,
             "risk": risk, "pnl": pnl, "fees": "", "status": STATUS_WORDS.get(status, status), "note": "; ".join(note),
@@ -259,7 +260,7 @@ def lane_pe1():
         if pnl is None and filled_open and settled.get("reason") == "flat":
             status = "closed, P&L not recorded"  # flat at settlement but the log lacks a close price
         trades.append({
-            "lane": "pe1", "trade_id": os.path.basename(f)[:-6], "opened": sess,
+            "lane": "pe1", "trade_id": os.path.basename(f)[:-6], "opened": sess, "expiry": meta.get("expiry", ""),
             "closed": close_day if pnl is not None or status.startswith("closed") else "", "symbol": meta.get("underlying", ""),
             "position": f"Long {meta.get('underlying', '')} straddle, share-hedged" + (" (probe)" if meta.get("probe") else ""),
             "qty": int(units), "entry": entry if filled_open else None, "exit": exit_ if filled_close else None,
@@ -321,7 +322,7 @@ def lane_fwd_alt1():
             note.append(f"re-priced on real order book: {float(rr['real_per150']):+.2f}")
         note.append(f"x24 {float(r['x24']):.3f}" if fnum(r.get("x24")) is not None else "")
         trades.append({
-            "lane": "fwd-alt1", "trade_id": f"fwd-alt1-{d}-{coin}", "opened": d, "closed": next_day(d),
+            "lane": "fwd-alt1", "trade_id": f"fwd-alt1-{d}-{coin}", "opened": d, "closed": next_day(d), "expiry": next_day(d),
             "symbol": coin, "position": f"Short {coin} 1-day option, hedged", "qty": 1,
             "entry": r.get("proceeds"), "exit": r.get("pay"), "risk": TICKET, "pnl": fnum(r.get("plain")),
             "fees": fnum(r.get("fee")), "status": "closed", "note": "; ".join(n for n in note if n),
