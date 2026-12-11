@@ -17,7 +17,7 @@ fwd-alt1,fwd-alt1-2026-12-07-XRP,,2026-12-07,2026-12-08,2026-12-08,XRP,"Short XR
 idx-v1,2026-11-09/2026-11-13/h4 INTC,2026-11-09/2026-11-13/h4,2026-11-09,2026-11-12,2026-11-13,INTC,Long INTC straddle,4,4.3,2.51,1720.0,-716.0,-41.6279,,closed,model P&L -789
 idx-v1,2026-11-09/2026-11-13/h4 MRVL,2026-11-09/2026-11-13/h4,2026-11-09,,2026-11-13,MRVL,Long MRVL straddle,4,,,,,,,not filled,
 idx-v1,2026-11-09/2026-11-13/h4 SPY,2026-11-09/2026-11-13/h4,2026-11-09,2026-11-16,2026-11-13,SPY,Short SPY iron fly (hedge),1,11.16,,10384.0,415.56,4.0019,,settled at expiry,"model P&L +1,057"
-idx-v1,idx-2026-11-09-SPY-12,,2026-11-09,2026-11-13,,SPY,Short SPY iron fly (probe),1,13.94,,10306.0,822.0,7.9759,,settled at expiry,test order outside the signal
+idx-v1,idx-2026-11-09-SPY-12,,2026-11-09,2026-11-13,2026-11-13,SPY,Short SPY iron fly (probe),1,13.94,,10306.0,822.0,7.9759,,settled at expiry,test order outside the signal
 idx-v1,2026-11-19/2026-11-27/h5 AAPL,2026-11-19/2026-11-27/h5,2026-11-19,2026-11-25,2026-11-27,AAPL,Long AAPL straddle,1,10.7,6.58,1070.0,-412.0,-38.5047,,closed,model P&L -456
 idx-v1,2026-11-19/2026-11-27/h5 ORCL,2026-11-19/2026-11-27/h5,2026-11-19,2026-11-25,2026-11-27,ORCL,Long ORCL straddle,1,8.8,6.52,880.0,-228.0,-25.9091,,closed,model P&L -259
 idx-v1,2026-11-19/2026-11-27/h5 QCOM,2026-11-19/2026-11-27/h5,2026-11-19,2026-11-25,2026-11-27,QCOM,Long QCOM straddle,1,11.85,6.53,1185.0,-532.0,-44.8945,,closed,model P&L -502
@@ -27,7 +27,7 @@ idx-v1,2026-11-23/2026-11-27/h3 NKE,2026-11-23/2026-11-27/h3,2026-11-23,2026-12-
 idx-v1,2026-11-23/2026-11-27/h3 SPY,2026-11-23/2026-11-27/h3,2026-11-23,2026-11-27,2026-11-27,SPY,Short SPY iron fly (hedge),1,14.69,,9631.0,1241.0,12.8855,,settled at expiry,"model P&L +1,034"
 idx-v1,2026-12-09/2026-12-11/h2 DIS,2026-12-09/2026-12-11/h2,2026-12-09,,2026-12-11,DIS,Long DIS straddle,5,,,,,,,not filled,
 idx-v1,2026-12-09/2026-12-11/h2 SPY,2026-12-09/2026-12-11/h2,2026-12-09,,2026-12-11,SPY,SPY hedge,1,,,,,,,not filled,
-pe1,pe1-probe-20261201-aapl,,2026-12-01,,,AAPL,"Long AAPL straddle, share-hedged (probe)",1,,,,,,,not filled,
-pe1,pe1-probe-20261202-aapl,,2026-12-02,2026-12-03,,AAPL,"Long AAPL straddle, share-hedged (probe)",1,5.82,,582.0,,,,"closed, P&L not recorded",
-pe1,pe1-probe-20261204-aapl,,2026-12-04,2026-12-04,,AAPL,"Long AAPL straddle, share-hedged (probe)",1,9.25,9.0,925.0,-24.56,-2.6551,,closed,approximate: from limit prices
-pe1,pe1-20261209-20261211-dis,,2026-12-09,,,DIS,"Long DIS straddle, share-hedged",1,,,,,,,not filled,
+pe1,pe1-probe-20261201-aapl,,2026-12-01,,2026-12-02,AAPL,"Long AAPL straddle, share-hedged (probe)",1,,,,,,,not filled,
+pe1,pe1-probe-20261202-aapl,,2026-12-02,2026-12-03,2026-12-04,AAPL,"Long AAPL straddle, share-hedged (probe)",1,5.82,,582.0,,,,"closed, P&L not recorded",
+pe1,pe1-probe-20261204-aapl,,2026-12-04,2026-12-04,2026-12-11,AAPL,"Long AAPL straddle, share-hedged (probe)",1,9.25,9.0,925.0,-24.56,-2.6551,,closed,approximate: from limit prices
+pe1,pe1-20261209-20261211-dis,,2026-12-09,,2026-12-11,DIS,"Long DIS straddle, share-hedged",1,,,,,,,not filled,
