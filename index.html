@@ -151,7 +151,7 @@
     <a class="logo" href="https://ocsresearch.au" aria-label="OCS Research">
       <svg viewBox="40 16 34 68" aria-hidden="true"><path fill="#fff" d="M66 24H48v52h18z"/></svg>OCS Research
     </a>
-    <nav><a href="#equities">US equities</a><a href="#crypto">Crypto</a><a href="#trades">Trades</a><a href="#method">Method</a><a class="ext" href="https://github.com/OnChain-Software/public-paper-trading">Data</a></nav>
+    <nav><a href="#open">Open</a><a href="#equities">US equities</a><a href="#crypto">Crypto</a><a href="#trades">Trades</a><a href="#method">Method</a><a class="ext" href="https://github.com/OnChain-Software/public-paper-trading">Data</a></nav>
   </div>
 
   <div class="hero">
@@ -159,6 +159,12 @@
     <h1>Canary + paper trading.</h1>
     <p class="lede">Our strategies across US equities and crypto, updated every night.</p>
   </div>
+
+  <section id="open">
+    <div class="eyebrow"><span>// 00 — open now</span><span class="aside" id="open-count"></span></div>
+    <h2>Open positions.</h2>
+    <div id="open-body"><p class="empty">Loading…</p></div>
+  </section>
 
   <section id="equities">
     <div class="eyebrow"><span>// 01 — us equities</span><span class="aside">options on US-listed names · USD</span></div>
@@ -299,6 +305,7 @@ function packages(trades) {
       closed: open || !filled.length ? "" : filled.map(l => l.closed).sort().at(-1),
       position: filled.length ? `Long ${names.join(", ")} straddle${names.length > 1 ? "s" : ""}${hedge ? " + SPY fly hedge" : ""}` : "Not filled",
       qty: 1, entry: filled.length ? 1 : null, risk: risk || null, pnl,
+      expiry: filled.map(l => l.expiry).filter(Boolean).sort().at(-1) || "",
       return_pct: pnl != null && risk ? pnl / risk * 100 : null,
       status: !filled.length ? "not filled" : open ? "open" : "closed", note: "",
     };
@@ -447,6 +454,35 @@ function market(el, key, lanes, days, trades, legs) {
   draw();
 }
 
+// ---- open now: filled positions that have not closed ----
+function openNow(lanes, pos, updated) {
+  const L = Object.fromEntries(lanes.map(l => [l.lane, l]));
+  const rows = pos.filter(r => L[r.lane] && num(r.entry) != null && !r.closed)
+    .sort((a, b) => (a.expiry || "9").localeCompare(b.expiry || "9") || b.opened.localeCompare(a.opened));
+  const asOf = updated ? ` as of ${esc(updated)}` : "";
+  $("open-count").textContent = `${rows.length} open`;
+  if (!rows.length) { $("open-body").innerHTML = `<p class="intro">No positions are open${asOf}. Every strategy is flat.</p>`; return; }
+  const today = Date.parse((updated || new Date().toISOString()).slice(0, 10) + "T00:00:00Z");
+  const days = d => d ? Math.round((Date.parse(d + "T00:00:00Z") - today) / 864e5) : null;
+  const risk = rows.reduce((s, r) => s + (num(r.risk) || 0), 0);
+  $("open-body").innerHTML = `
+    <p class="intro">Positions held${asOf}. P&amp;L is counted when each one closes.</p>
+    <div class="strip">
+      <div class="stat"><div class="val">${rows.length}</div><div class="lbl">Open positions</div></div>
+      <div class="stat"><div class="val">${risk ? "$" + fx(risk) : "–"}</div><div class="lbl">Capital at risk across them</div></div>
+      <div class="stat"><div class="val">${new Set(rows.map(r => r.lane)).size}</div><div class="lbl">Strategies holding a position</div></div>
+    </div>
+    <div class="wrap" style="margin-top:32px"><table>
+      <thead><tr><th class="l">Strategy</th><th class="l">Position</th><th class="l">Opened</th><th class="l">Expiry</th><th>At risk</th></tr></thead>
+      <tbody>${rows.map(r => { const l = L[r.lane], dl = days(r.expiry);
+        return `<tr><td class="l">${esc(l.name)}<span class="sub">${esc(MONEY[l.money])}</span></td>
+        <td class="l pos-cell">${esc(r.position)}${r.legs && r.legs.length > 1 ? "" : (+r.qty > 1 ? ` ×${r.qty}` : "")}</td>
+        <td class="l">${dshort(r.opened)}</td>
+        <td class="l">${r.expiry ? `${dshort(r.expiry)}<span class="sub">${dl > 0 ? `in ${dl} day${dl === 1 ? "" : "s"}` : dl === 0 ? "today" : "past expiry"}</span>` : "–"}</td>
+        <td>${num(r.risk) ? "$" + fx(r.risk) : "–"}</td></tr>`; }).join("")}</tbody>
+    </table></div>`;
+}
+
 let SHOW_ALL = false;
 function tradesTable(lanes, trades) {
   const L = Object.fromEntries(lanes.map(l => [l.lane, l]));
@@ -479,6 +515,7 @@ Promise.all([load("data/lanes.csv"), load("data/daily.csv"), load("data/trades.c
   const ids = new Set(lanes.map(l => l.lane));
   days = days.filter(r => ids.has(r.lane)); trades = trades.filter(r => ids.has(r.lane));
   const pos = packages(trades);
+  openNow(lanes, pos, updated.trim());
   market($("eq-body"), "us_equities", lanes, days, pos, trades);
   market($("cr-body"), "crypto", lanes, days, pos, trades);
   lanes.forEach(l => $("f-lane").add(new Option(l.name, l.lane)));

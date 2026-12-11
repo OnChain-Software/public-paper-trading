@@ -23,7 +23,7 @@ Lane descriptions live in [`config/lanes.json`](config/lanes.json). Dated notes 
 |---|---|
 | `data/lanes.csv` | `lane,name,market,money,venue,started,state,unit,unit_label,description` (generated from `config/lanes.json`) |
 | `data/daily.csv` | `lane,day,status,pnl,cum_pnl,fees,note`. `status` is `traded`, `no_trade`, `no_fill` (signal but no order filled), `missed` or `settlement` (a day with realised P&L but no session). P&L is booked on the day a position closes |
-| `data/trades.csv` | `lane,trade_id,opened,closed,symbol,position,qty,entry,exit,risk,pnl,return_pct,fees,status,note`. `risk` is capital at risk (premium paid for a bought straddle, wider wing less credit for a sold iron fly, the $150 ticket for FWD-ALT-1); `return_pct` is `pnl / risk` |
+| `data/trades.csv` | `lane,trade_id,group,opened,closed,expiry,symbol,position,qty,entry,exit,risk,pnl,return_pct,fees,status,note`. `risk` is capital at risk (premium paid for a bought straddle, wider wing less credit for a sold iron fly, the $150 ticket for FWD-ALT-1); `return_pct` is `pnl / risk` |
 | `data/notes.csv` | `date,lane,note`, written by hand |
 | `data/updated.txt` | time of the last export |
 
