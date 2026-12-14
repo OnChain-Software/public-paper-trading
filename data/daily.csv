@@ -19,7 +19,9 @@ fwd-alt1,2026-12-07,traded,118.1619,287.4544,5.1014,"x24: SOL 0.84, XRP 0.87, DO
 fwd-alt1,2026-12-08,no_trade,0,287.4544,,"x24: SOL 0.93, XRP 1.00, DOGE 0.97"
 fwd-alt1,2026-12-09,traded,0.3821,287.8366,2.0518,"x24: SOL 1.04, XRP 0.90, DOGE 0.80"
 fwd-alt1,2026-12-10,no_trade,0,287.8366,,"x24: SOL 0.98, XRP 0.99, DOGE 0.97"
-fwd-alt1,2026-12-12,traded,77.2425,365.079,7.1122,"x24: SOL 0.83, XRP 0.89, DOGE 1.21"
+fwd-alt1,2026-12-11,traded,109.2152,397.0517,2.519,"x24: SOL 0.91, XRP 0.82, DOGE 0.98"
+fwd-alt1,2026-12-12,traded,77.2425,474.2942,7.1122,"x24: SOL 0.83, XRP 0.89, DOGE 1.21"
+fwd-alt1,2026-12-13,traded,21.7732,496.0674,2.956,"x24: SOL 0.91, XRP 0.75, DOGE 1.09"
 hsl1,2026-11-27,missed,0.0,0.0,,BTC not checked (no snapshot); ETH not checked (no snapshot)
 hsl1,2026-11-28,no_trade,0.0,0.0,,BTC x24 1.05 vs 1.2 needed; ETH x24 0.93 vs 1.2 needed
 hsl1,2026-11-29,no_trade,0.0,0.0,,BTC x24 0.84 vs 1.2 needed; ETH x24 0.75 vs 1.2 needed
@@ -37,6 +39,7 @@ hsl1,2026-12-10,no_trade,0.0,0.0,,BTC x24 0.87 vs 1.2 needed; ETH x24 0.86 vs 1.
 hsl1,2026-12-11,no_trade,0.0,0.0,,BTC x24 0.90 vs 1.2 needed; ETH x24 0.84 vs 1.2 needed
 hsl1,2026-12-12,traded,,0.0,,"BTC x24 1.26 vs 1.2 needed, entered; ETH x24 1.21 vs 1.2 needed, entered"
 hsl1,2026-12-13,no_trade,0.0,0.0,,BTC x24 1.05 vs 1.2 needed; ETH x24 1.04 vs 1.2 needed
+hsl1,2026-12-14,no_trade,0.0,0.0,,BTC x24 0.92 vs 1.2 needed; ETH x24 0.91 vs 1.2 needed
 idx-v1,2026-10-29,no_trade,0.0,0.0,,
 idx-v1,2026-10-30,no_trade,0.0,0.0,,
 idx-v1,2026-11-02,no_trade,0.0,0.0,,
@@ -68,6 +71,7 @@ idx-v1,2026-12-08,no_trade,0.0,1496.3,0.0,
 idx-v1,2026-12-09,no_fill,0.0,1496.3,0.0,signal for DIS; no orders filled
 idx-v1,2026-12-10,no_trade,0.0,1496.3,0.0,exits only
 idx-v1,2026-12-11,no_trade,0.0,1496.3,0.0,
+idx-v1,2026-12-14,no_trade,0.0,1496.3,0.0,
 pe1,2026-12-01,no_trade,0.0,0.0,,"AAPL probe, not filled"
 pe1,2026-12-02,traded,0.0,0.0,,AAPL probe
 pe1,2026-12-03,no_trade,0.0,0.0,,
@@ -77,3 +81,4 @@ pe1,2026-12-08,no_trade,0.0,-24.56,,signal: no trade
 pe1,2026-12-09,no_trade,0.0,-24.56,,"DIS probe, not filled"
 pe1,2026-12-10,no_trade,0.0,-24.56,,
 pe1,2026-12-11,no_trade,0.0,-24.56,,signal: no trade
+pe1,2026-12-14,no_trade,0.0,-24.56,,signal: no trade

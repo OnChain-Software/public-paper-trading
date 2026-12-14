@@ -15,8 +15,10 @@ fwd-alt1,fwd-alt1-2026-12-07-DOGE,,2026-12-07,2026-12-08,2026-12-08,DOGE,"Short 
 fwd-alt1,fwd-alt1-2026-12-07-SOL,,2026-12-07,2026-12-08,2026-12-08,SOL,"Short SOL 1-day option, hedged",1,135.85714285714283,107.82857142857104,150.0,-0.143,-0.0953,1.592,closed,re-priced on real order book: +15.07; x24 0.841
 fwd-alt1,fwd-alt1-2026-12-07-XRP,,2026-12-07,2026-12-08,2026-12-08,XRP,"Short XRP 1-day option, hedged",1,131.81904732254048,41.45703611457028,150.0,66.974,44.6494,1.7722,closed,re-priced on real order book: +72.37; x24 0.869
 fwd-alt1,fwd-alt1-2026-12-09-DOGE,,2026-12-09,2026-12-10,2026-12-10,DOGE,"Short DOGE 1-day option, hedged",1,133.23049295774646,4.460093896714492,150.0,0.3821,0.2548,2.0518,closed,re-priced on real order book: +4.71; x24 0.797
+fwd-alt1,fwd-alt1-2026-12-11-XRP,,2026-12-11,2026-12-12,2026-12-12,XRP,"Short XRP 1-day option, hedged",1,124.3389602169982,5.244122965641978,150.0,109.2152,72.8101,2.519,closed,re-priced on real order book: +110.75; x24 0.825
 fwd-alt1,fwd-alt1-2026-12-12-SOL,,2026-12-12,2026-12-13,2026-12-13,SOL,"Short SOL 1-day option, hedged",1,138.8059701492537,17.52238805970159,150.0,74.4124,49.6083,3.1105,closed,re-priced on real order book: +64.92; x24 0.827
 fwd-alt1,fwd-alt1-2026-12-12-XRP,,2026-12-12,2026-12-13,2026-12-13,XRP,"Short XRP 1-day option, hedged",1,124.70785714285716,105.37142857142896,150.0,2.8301,1.8867,4.0017,closed,re-priced on real order book: -1.58; x24 0.887
+fwd-alt1,fwd-alt1-2026-12-13-XRP,,2026-12-13,2026-12-14,2026-12-14,XRP,"Short XRP 1-day option, hedged",1,125.65195652173912,103.22981366459746,150.0,21.7732,14.5155,2.956,closed,re-priced on real order book: +23.27; x24 0.752
 idx-v1,2026-11-09/2026-11-13/h4 INTC,2026-11-09/2026-11-13/h4,2026-11-09,2026-11-12,2026-11-13,INTC,Long INTC straddle,4,4.3,2.51,1720.0,-716.0,-41.6279,,closed,model P&L -789
 idx-v1,2026-11-09/2026-11-13/h4 MRVL,2026-11-09/2026-11-13/h4,2026-11-09,,2026-11-13,MRVL,Long MRVL straddle,4,,,,,,,not filled,
 idx-v1,2026-11-09/2026-11-13/h4 SPY,2026-11-09/2026-11-13/h4,2026-11-09,2026-11-16,2026-11-13,SPY,Short SPY iron fly (hedge),1,11.16,,10384.0,415.56,4.0019,,settled at expiry,"model P&L +1,057"
