@@ -23,6 +23,7 @@ fwd-alt1,2026-12-11,traded,109.2152,397.0517,2.519,"x24: SOL 0.91, XRP 0.82, DOG
 fwd-alt1,2026-12-12,traded,77.2425,474.2942,7.1122,"x24: SOL 0.83, XRP 0.89, DOGE 1.21"
 fwd-alt1,2026-12-13,traded,21.7732,496.0674,2.956,"x24: SOL 0.91, XRP 0.75, DOGE 1.09"
 fwd-alt1,2026-12-14,no_trade,0,496.0674,,"x24: SOL 0.94, XRP 0.96, DOGE 0.95"
+fwd-alt1,2026-12-15,traded,74.5199,570.5873,2.3926,"x24: SOL 0.90, XRP 1.08, DOGE 0.94"
 hsl1,2026-11-27,missed,0.0,0.0,,BTC not checked (no snapshot); ETH not checked (no snapshot)
 hsl1,2026-11-28,no_trade,0.0,0.0,,BTC x24 1.05 vs 1.2 needed; ETH x24 0.93 vs 1.2 needed
 hsl1,2026-11-29,no_trade,0.0,0.0,,BTC x24 0.84 vs 1.2 needed; ETH x24 0.75 vs 1.2 needed
@@ -42,6 +43,7 @@ hsl1,2026-12-12,traded,,0.0,,"BTC x24 1.26 vs 1.2 needed, entered; ETH x24 1.21 
 hsl1,2026-12-13,no_trade,0.0,0.0,,BTC x24 1.05 vs 1.2 needed; ETH x24 1.04 vs 1.2 needed
 hsl1,2026-12-14,no_trade,0.0,0.0,,BTC x24 0.92 vs 1.2 needed; ETH x24 0.91 vs 1.2 needed
 hsl1,2026-12-15,no_trade,0.0,0.0,,BTC x24 0.75 vs 1.2 needed; ETH x24 0.81 vs 1.2 needed
+hsl1,2026-12-16,no_trade,0.0,0.0,,BTC x24 0.90 vs 1.2 needed; ETH x24 0.93 vs 1.2 needed
 idx-v1,2026-10-29,no_trade,0.0,0.0,,
 idx-v1,2026-10-30,no_trade,0.0,0.0,,
 idx-v1,2026-11-02,no_trade,0.0,0.0,,
@@ -75,6 +77,7 @@ idx-v1,2026-12-10,no_trade,0.0,1496.3,0.0,exits only
 idx-v1,2026-12-11,no_trade,0.0,1496.3,0.0,
 idx-v1,2026-12-14,no_trade,0.0,1496.3,0.0,
 idx-v1,2026-12-15,no_trade,0.0,1496.3,0.0,
+idx-v1,2026-12-16,no_trade,0.0,1496.3,0.0,
 pe1,2026-12-01,no_trade,0.0,0.0,,"AAPL probe, not filled"
 pe1,2026-12-02,traded,0.0,0.0,,AAPL probe
 pe1,2026-12-03,no_trade,0.0,0.0,,
@@ -86,3 +89,4 @@ pe1,2026-12-10,no_trade,0.0,-24.56,,
 pe1,2026-12-11,no_trade,0.0,-24.56,,signal: no trade
 pe1,2026-12-14,no_trade,0.0,-24.56,,signal: no trade
 pe1,2026-12-15,no_trade,0.0,-24.56,,signal: no trade
+pe1,2026-12-16,no_trade,0.0,-24.56,,signal: no trade
