@@ -21,6 +21,8 @@ fwd-alt1,fwd-alt1-2026-12-12-XRP,,2026-12-12,2026-12-13,2026-12-13,XRP,"Short XR
 fwd-alt1,fwd-alt1-2026-12-13-XRP,,2026-12-13,2026-12-14,2026-12-14,XRP,"Short XRP 1-day option, hedged",1,125.65195652173912,103.22981366459746,150.0,21.7732,14.5155,2.956,closed,re-priced on real order book: +23.27; x24 0.752
 fwd-alt1,fwd-alt1-2026-12-15-SOL,,2026-12-15,2026-12-16,2026-12-16,SOL,"Short SOL 1-day option, hedged",1,139.8550724637681,37.753623188406365,150.0,74.5199,49.6799,2.3926,closed,re-priced on real order book: +68.17; x24 0.896
 fwd-alt1,fwd-alt1-2026-12-18-SOL,,2026-12-18,2026-12-19,2026-12-19,SOL,"Short SOL 1-day option, hedged",1,145.3781512605042,358.3193277310927,150.0,-47.3282,-31.5521,2.8024,closed,re-priced on real order book: -53.84; x24 0.851
+fwd-alt1,fwd-alt1-2026-12-21-SOL,,2026-12-21,2026-12-22,2026-12-22,SOL,"Short SOL 1-day option, hedged",1,141.4187643020595,140.686498855835,150.0,-17.1637,-11.4424,2.4347,closed,re-priced on real order book: -11.31; x24 0.863
+fwd-alt1,fwd-alt1-2026-12-21-XRP,,2026-12-21,2026-12-22,2026-12-22,XRP,"Short XRP 1-day option, hedged",1,105.28455719557196,216.0701107011073,150.0,-51.2051,-34.1368,2.5539,closed,re-priced on real order book: -44.73; x24 0.791
 idx-v1,2026-11-09/2026-11-13/h4 INTC,2026-11-09/2026-11-13/h4,2026-11-09,2026-11-12,2026-11-13,INTC,Long INTC straddle,4,4.3,2.51,1720.0,-716.0,-41.6279,,closed,model P&L -789
 idx-v1,2026-11-09/2026-11-13/h4 MRVL,2026-11-09/2026-11-13/h4,2026-11-09,,2026-11-13,MRVL,Long MRVL straddle,4,,,,,,,not filled,
 idx-v1,2026-11-09/2026-11-13/h4 SPY,2026-11-09/2026-11-13/h4,2026-11-09,2026-11-16,2026-11-13,SPY,Short SPY iron fly (hedge),1,11.16,,10384.0,415.56,4.0019,,settled at expiry,"model P&L +1,057"
