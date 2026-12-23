@@ -28,7 +28,9 @@ fwd-alt1,2026-12-16,no_trade,0,570.5873,,"x24: SOL 0.93, XRP 0.99, DOGE 1.07"
 fwd-alt1,2026-12-17,no_trade,0,570.5873,,"x24: SOL 0.92, XRP 0.90, DOGE 1.05"
 fwd-alt1,2026-12-18,traded,-47.3282,523.2591,2.8024,"x24: SOL 0.85, XRP 0.97, DOGE 0.96"
 fwd-alt1,2026-12-19,no_trade,0,523.2591,,"x24: SOL 0.94, XRP 1.10, DOGE 1.41"
+fwd-alt1,2026-12-20,no_trade,0,523.2591,,"x24: SOL 0.98, XRP 0.97, DOGE 0.96"
 fwd-alt1,2026-12-21,traded,-68.3688,454.8903,4.9886,"x24: SOL 0.86, XRP 0.79, DOGE 0.99"
+fwd-alt1,2026-12-22,no_trade,0,454.8903,,"x24: SOL 1.01, XRP 1.10, DOGE 0.94"
 hsl1,2026-11-27,missed,0.0,0.0,,BTC not checked (no snapshot); ETH not checked (no snapshot)
 hsl1,2026-11-28,no_trade,0.0,0.0,,BTC x24 1.05 vs 1.2 needed; ETH x24 0.93 vs 1.2 needed
 hsl1,2026-11-29,no_trade,0.0,0.0,,BTC x24 0.84 vs 1.2 needed; ETH x24 0.75 vs 1.2 needed
@@ -55,6 +57,7 @@ hsl1,2026-12-19,no_trade,0.0,0.0,,BTC x24 0.95 vs 1.2 needed; ETH x24 0.99 vs 1.
 hsl1,2026-12-20,no_trade,0.0,0.0,,BTC x24 0.79 vs 1.2 needed; ETH x24 0.80 vs 1.2 needed
 hsl1,2026-12-21,missed,0.0,0.0,,BTC not checked (no snapshot); ETH not checked (no snapshot)
 hsl1,2026-12-22,no_trade,0.0,0.0,,BTC x24 0.94 vs 1.2 needed; ETH x24 0.91 vs 1.2 needed
+hsl1,2026-12-23,no_trade,0.0,0.0,,BTC x24 1.11 vs 1.2 needed; ETH x24 1.02 vs 1.2 needed
 idx-v1,2026-10-29,no_trade,0.0,0.0,,
 idx-v1,2026-10-30,no_trade,0.0,0.0,,
 idx-v1,2026-11-02,no_trade,0.0,0.0,,
@@ -93,6 +96,7 @@ idx-v1,2026-12-17,traded,0.0,1496.3,0.0,opened: ORCL
 idx-v1,2026-12-18,traded,0.0,1496.3,-0.81,opened: ORCL
 idx-v1,2026-12-21,no_fill,0.0,1496.3,0.0,signal for CRM; no orders filled
 idx-v1,2026-12-22,no_trade,0.0,1496.3,-0.03,
+idx-v1,2026-12-23,no_trade,-3258.0,-1761.7,-0.01,exits only
 pe1,2026-12-01,no_trade,0.0,0.0,,"AAPL probe, not filled"
 pe1,2026-12-02,traded,0.0,0.0,,AAPL probe
 pe1,2026-12-03,no_trade,0.0,0.0,,
@@ -109,3 +113,4 @@ pe1,2026-12-17,traded,0.0,-24.56,,ORCL probe
 pe1,2026-12-18,traded,0.0,-24.56,,ORCL probe
 pe1,2026-12-21,no_trade,0.0,-24.56,,"CRM probe, not filled"
 pe1,2026-12-22,no_trade,0.0,-24.56,,signal: no trade
+pe1,2026-12-23,no_trade,0.0,-24.56,,CLOSE unfilled: retried on the expiry session
