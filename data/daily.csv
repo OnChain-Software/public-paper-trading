@@ -67,6 +67,7 @@ hsl1,2026-12-27,no_trade,0.0,0.0,,BTC x24 0.88 vs 1.2 needed; ETH x24 0.90 vs 1.
 hsl1,2026-12-28,no_trade,0.0,0.0,,BTC x24 1.07 vs 1.2 needed; ETH x24 1.04 vs 1.2 needed
 hsl1,2026-12-29,no_trade,0.0,0.0,,BTC x24 0.89 vs 1.2 needed; ETH x24 0.84 vs 1.2 needed
 hsl1,2026-12-30,no_trade,0.0,0.0,,BTC x24 1.06 vs 1.2 needed; ETH x24 0.98 vs 1.2 needed
+hsl1,2026-12-31,no_trade,0.0,0.0,,BTC x24 0.99 vs 1.2 needed; ETH x24 1.02 vs 1.2 needed
 idx-v1,2026-10-29,no_trade,0.0,0.0,,
 idx-v1,2026-10-30,no_trade,0.0,0.0,,
 idx-v1,2026-11-02,no_trade,0.0,0.0,,
@@ -110,6 +111,7 @@ idx-v1,2026-12-24,no_trade,-1255.0,-6358.7,-0.57,
 idx-v1,2026-12-28,no_trade,0.0,-6358.7,0.0,
 idx-v1,2026-12-29,no_trade,0.0,-6358.7,-0.26,
 idx-v1,2026-12-30,no_trade,0.0,-6358.7,0.0,
+idx-v1,2026-12-31,no_trade,0.0,-6358.7,0.0,
 pe1,2026-12-01,no_trade,0.0,0.0,,"AAPL probe, not filled"
 pe1,2026-12-02,traded,0.0,0.0,,AAPL probe
 pe1,2026-12-03,no_trade,0.0,0.0,,
@@ -131,3 +133,4 @@ pe1,2026-12-24,no_trade,0.0,-24.56,,no entries: no sealed intent file /home/ocs/
 pe1,2026-12-28,no_trade,0.0,-24.56,,signal: no trade
 pe1,2026-12-29,no_trade,0.0,-24.56,,signal: no trade
 pe1,2026-12-30,no_trade,0.0,-24.56,,signal: no trade
+pe1,2026-12-31,no_trade,0.0,-24.56,,signal: no trade
